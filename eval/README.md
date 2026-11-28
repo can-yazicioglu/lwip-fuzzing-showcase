@@ -54,6 +54,7 @@ rule for choosing it is fixed here: after the pilot, the program with the
 highest median M2 line coverage over the common files after one hour on
 master is chosen, and `lwip_fuzz2`, the one lwIP's own CI fuzzes, wins a
 tie. The pilot's `uhsel-PROGRAM-master` arms exist only for this choice.
+The pilot chose `lwip_fuzz3` (see "Pilot result" below).
 
 ## Builds
 
@@ -366,9 +367,13 @@ docker run -d --name lwip-eval-smoke -v "$PWD/out:/src/lwip-fuzzing/out" lwip-ev
   python3 eval/run.py start --name smoke --set smoke --seconds 300 --cpus 8-23
 docker run -d --name lwip-eval-pilot -v "$PWD/out:/src/lwip-fuzzing/out" lwip-eval \
   python3 eval/run.py start --name pilot --set pilot --seconds 3600 --cpus 8-23
-docker run -d --name lwip-eval-main -v "$PWD/out:/src/lwip-fuzzing/out" lwip-eval \
+docker run -d --name lwip-eval-main --memory 12g --memory-swap 12g -v "$PWD/out:/src/lwip-fuzzing/out" lwip-eval \
   python3 eval/run.py start --name main --set main --cpus 8-23
 ```
+
+The main run's container gets 12 GB of memory and no swap, so no trial is
+ever swapped out and the run cannot take memory the rest of the machine
+needs. The 16 trials of the pilot used 5.7 GB together.
 
 Follow a run with `eval/run.py status --name NAME`. Creating
 `out/eval/NAME.STOP` stops new trials from starting. When a run is over,
@@ -396,6 +401,24 @@ showed both problems.
 
 The questions, the arms, the pilot's rule, the engine settings, the trial
 rules and the tests are unchanged.
+
+## Pilot result
+
+The pilot ran on 2026-11-28 from 20:22 to 21:23 UTC, with the binaries of
+the image built from e336e59, and was measured with the image of e38eaf2.
+All 16 trials ended on time, with no pause, early end or rerun, and every
+input of lwIP's harness replayed. M2 over the common files after one hour
+on master:
+
+| Program | Trials | Median |
+|---------|--------|-------:|
+| `lwip_fuzz` | 3,575, 3,571, 3,558 | 3,571 |
+| `lwip_fuzz2` | 4,667, 4,442, 4,642 | 4,642 |
+| `lwip_fuzz3` | 5,423, 4,530, 5,562 | 5,423 |
+
+By the rule above, `lwip_fuzz3` stands for lwIP's harness in the main run
+(`UH_BINARY`). The pilot's other arms ran one trial each, so their numbers
+are not results.
 
 ## What stays private
 

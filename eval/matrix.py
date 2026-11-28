@@ -33,9 +33,10 @@ OUR_MAX_LEN = 8192
 
 # The program of lwIP's test/fuzz that stands for lwIP's harness in the main
 # run. Chosen by the rule written down before the pilot (eval/README.md):
-# the one with the highest median coverage after the pilot hour. Set from
-# the pilot's result, see paper/experiments/ for the record.
-UH_BINARY = "lwip_fuzz2"
+# the one with the highest median coverage after the pilot hour. The pilot
+# of 2026-11-28 gave medians of 3,571 (lwip_fuzz), 4,642 (lwip_fuzz2) and
+# 5,423 (lwip_fuzz3) lines, so lwip_fuzz3 (eval/README.md, "Pilot result").
+UH_BINARY = "lwip_fuzz3"
 UH_PROGRAMS = ("lwip_fuzz", "lwip_fuzz2", "lwip_fuzz3")
 
 # The lwIP source files with code in both harnesses' coverage builds, on all
