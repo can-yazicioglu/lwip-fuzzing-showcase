@@ -50,6 +50,10 @@ bug in the device.
 - **Every number is checked.** A script traces each number in this README,
   the write-up and the talk to a gate run in the
   [verification log](docs/VERIFICATION.md).
+- **An evaluation fixed before it ran.** [eval/](eval/README.md) compares
+  libFuzzer and AFL++ on this harness, and AFL++ on lwIP's own fuzz harness,
+  in repeated day-long trials. Its method and its planned tests are published
+  before the main run, and the results will follow.
 - **Responsible disclosure.** Findings go privately to the affected
   maintainers first, and they are under coordinated disclosure now.
 
@@ -336,6 +340,7 @@ The scripts refuse to run a fuzzer or a harness binary as root.
 | `tools/check_links.py` | checks every link in the Markdown files |
 | `tools/check_numbers.py` | checks that every number in the README, the write-up and the talk is in the verification log |
 | `tools/check_repo.py` | the other release checks: layout, licences, secrets, file sizes and crash data |
+| `eval/` | the long comparison of engines and harnesses: build, trial scheduler, measurement and statistics ([method](eval/README.md)) |
 
 Gate 7, and Gate 5 on a machine without Docker, read the development
 repository's runs on GitHub Actions, so they need the GitHub CLI, signed in
@@ -383,6 +388,7 @@ what it means for a real device.
 - [docs/environment.md](docs/environment.md): the exact toolchain
 - [docs/DEVLOG.md](docs/DEVLOG.md): what was done, step by step, and what went wrong
 - [docs/VERIFICATION.md](docs/VERIFICATION.md): the log of every gate run
+- [eval/README.md](eval/README.md): the controlled comparison of engines and harnesses, its method fixed before the runs
 
 ## Responsible disclosure
 

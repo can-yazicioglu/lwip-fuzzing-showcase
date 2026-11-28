@@ -144,6 +144,14 @@ fuzzing:
 - `LWIP_FUZZ_PROFILE_DIR=dir` (coverage build only) resets the coverage
   counters before each input and writes one profile per input, which
   `tools/check_determinism.py` compares.
+- `LWIP_FUZZ_PROFILE_AFTER_BOOT=file` (coverage build only) resets the
+  counters once after the boot and writes one profile of all the inputs to
+  `file` after the last one. It gives the same counts as adding up the
+  per-input profiles, in one file, which `eval/measure.py` needs for large
+  corpora. What runs after it goes to `file.exit`.
+- `LWIP_FUZZ_INPUT_LIST=file` runs every path listed in `file`, one per
+  line, after the inputs on the command line, for corpora too large for a
+  command line.
 - `LWIP_FUZZ_LEAK_AUDIT=1` runs a LeakSanitizer check after each input.
 
 ## Seed corpus and dictionary

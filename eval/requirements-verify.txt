@@ -1,0 +1,5 @@
+# Packages for eval/verify_stats.py only, which checks eval/stats.py against
+# SciPy and statsmodels. The evaluation itself needs none of them.
+numpy==2.5.5
+scipy==1.18.1
+statsmodels==0.15.0
