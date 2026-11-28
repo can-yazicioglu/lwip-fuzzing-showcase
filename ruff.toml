@@ -1,0 +1,7 @@
+# Ruff settings for the Python tools. The default rules of the pinned ruff
+# version (tools/requirements.txt) apply unchanged.
+# The scripts in tools/ import each other, so they count as first-party code
+# when imports are sorted.
+src = ["tools"]
+# Ubuntu 24.04 ships Python 3.12.
+target-version = "py312"

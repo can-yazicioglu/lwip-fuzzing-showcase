@@ -1,0 +1,201 @@
+# libFuzzer dictionary for the lwIP harness.
+#
+# Each token is a byte string the mutator can splice into an input. The goal
+# is to supply the magic values a random mutation almost never guesses on its
+# own: the harness IP addresses a packet must carry to be accepted, the
+# interface MACs that protocol messages are checked against, the EtherTypes
+# and IP protocol numbers that select a parser, the open ports, and the fixed
+# headers and option codes of each protocol the booted stack speaks.
+#
+# Every value here is drawn from the running harness (src/harness/fuzz_lwip.c)
+# or from the on-wire format of a protocol it parses. Addresses and ports that
+# the stack assigns at run time (the TCP and UDP client ephemeral ports, the
+# DHCP-assigned address of the "dh" interface) are left out on purpose: they
+# are not fixed and the seed corpus already carries them. Values that cannot
+# change what the stack does are left out too, such as the broadcast and
+# multicast Ethernet destinations (see the link-layer section). Interfaces,
+# ports and addresses are documented in docs/harness.md.
+#
+# The names before each "=" are labels for readers. libFuzzer only uses the
+# quoted value, so a short value that several protocols share, such as 00 01,
+# is listed in each protocol's section under its own name.
+#
+# Load check: build/<flavor>/fuzz_lwip -dict=corpus/lwip.dict -runs=0 prints
+# "Dictionary: N entries" and no "malformed" warning.
+
+# --- Link-layer addresses of the two interfaces -----------------------------
+# lwIP does not filter frames by destination MAC. A real NIC does that in
+# hardware, the harness has no such filter, and the only code that reads the
+# broadcast and multicast flags set by ethernet_input is IPv4 forwarding,
+# which is off. So no MAC is needed to get a frame accepted. These two matter
+# inside the protocols: a DHCPv4 reply is dropped unless its client hardware
+# address is the "dh" MAC, while address conflict detection runs it compares
+# the sender of each ARP message with the interface's own MAC, and the NXP
+# fork's stateful DHCPv6 client builds its client identifier from the "fz" MAC.
+mac_fz="\x00\x23\xc1\xde\xd0\x0d"
+mac_dh="\x00\x23\xc1\xde\xd0\x0e"
+
+# --- EtherTypes -------------------------------------------------------------
+eth_ipv4="\x08\x00"
+eth_arp="\x08\x06"
+eth_ipv6="\x86\xdd"
+
+# --- ARP --------------------------------------------------------------------
+# Fixed header: hardware type Ethernet, protocol type IPv4, hlen 6, plen 4.
+arp_hdr_eth_ip4="\x00\x01\x08\x00\x06\x04"
+arp_op_request="\x00\x01"
+arp_op_reply="\x00\x02"
+
+# --- IPv4 -------------------------------------------------------------------
+# First byte of a normal header (version 4, IHL 5) and the protocol numbers.
+ip4_vhl="\x45"
+ip_proto_icmp="\x01"
+ip_proto_igmp="\x02"
+ip_proto_tcp="\x06"
+ip_proto_udp="\x11"
+ip4_self="\xac\x1e\x73\x54"
+ip4_peer="\xac\x1e\x73\x25"
+ip4_gateway="\xac\x1e\x73\x01"
+ip4_subnet="\xac\x1e\x73"
+ip4_router_alert="\x94\x04\x00\x00"
+
+# --- IPv4 multicast groups --------------------------------------------------
+ip4_all_hosts="\xe0\x00\x00\x01"
+ip4_all_routers="\xe0\x00\x00\x02"
+ip4_mdns="\xe0\x00\x00\xfb"
+
+# --- IPv6 -------------------------------------------------------------------
+# First byte (version 6) and the next-header values.
+ip6_ver="\x60"
+ip6_nh_hopopts="\x00"
+ip6_nh_tcp="\x06"
+ip6_nh_udp="\x11"
+ip6_nh_frag="\x2c"
+ip6_nh_icmpv6="\x3a"
+ip6_link_local_prefix="\xfe\x80\x00\x00\x00\x00\x00\x00"
+ip6_dns_server="\xfe\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01"
+# The "fz" interface's own addresses. The link-local address and its
+# interface identifier come from the MAC (modified EUI-64), so they are fixed,
+# and the same identifier ends every address the interface forms from a Router
+# Advertisement prefix. Neighbor solicitations for it go to its solicited-node
+# group.
+ip6_self_link_local="\xfe\x80\x00\x00\x00\x00\x00\x00\x02\x23\xc1\xff\xfe\xde\xd0\x0d"
+ip6_self_iid="\x02\x23\xc1\xff\xfe\xde\xd0\x0d"
+ip6_self_solicited_node="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\xff\xde\xd0\x0d"
+# Hop-by-hop option: router alert for MLD (value 0), then a PadN.
+ip6_mld_hbh="\x3a\x00\x05\x02\x00\x00\x01\x00"
+
+# --- IPv6 multicast groups --------------------------------------------------
+ip6_all_nodes="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01"
+ip6_all_routers="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02"
+ip6_all_mldv2="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x16"
+ip6_mdns="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xfb"
+ip6_solicited_node="\xff\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\xff"
+
+# --- ICMPv4 -----------------------------------------------------------------
+icmp_echo_reply="\x00\x00"
+icmp_echo_request="\x08\x00"
+icmp_dest_unreach="\x03"
+icmp_time_exceeded="\x0b"
+
+# --- ICMPv6 and Neighbor Discovery ------------------------------------------
+icmp6_echo_request="\x80"
+icmp6_echo_reply="\x81"
+icmp6_mld_query="\x82"
+icmp6_mld_report="\x83"
+icmp6_mld_done="\x84"
+icmp6_router_solicit="\x85"
+icmp6_router_advert="\x86"
+icmp6_neighbor_solicit="\x87"
+icmp6_neighbor_advert="\x88"
+icmp6_redirect="\x89"
+icmp6_mldv2_report="\x8f"
+nd_opt_source_lladdr="\x01"
+nd_opt_target_lladdr="\x02"
+nd_opt_prefix_info="\x03"
+nd_opt_mtu="\x05"
+nd_opt_rdnss="\x19"
+
+# --- IGMP -------------------------------------------------------------------
+igmp_query="\x11"
+igmp_v1_report="\x12"
+igmp_v2_report="\x16"
+igmp_leave="\x17"
+igmp_v3_report="\x22"
+
+# --- TCP --------------------------------------------------------------------
+tcp_port_server="\x00\x50"
+tcp_flags_syn="\x02"
+tcp_flags_synack="\x12"
+tcp_flags_ack="\x10"
+tcp_flags_finack="\x11"
+tcp_flags_pshack="\x18"
+tcp_flags_rst="\x04"
+tcp_opt_eol="\x00"
+tcp_opt_nop="\x01"
+tcp_opt_mss="\x02\x04"
+tcp_opt_wscale="\x03\x03"
+tcp_opt_sack_perm="\x04\x02"
+tcp_opt_sack="\x05"
+tcp_opt_timestamp="\x08\x0a"
+
+# --- UDP and the application ports --------------------------------------------
+udp_port_server="\x00\xa1"
+port_dns="\x00\x35"
+port_mdns="\x14\xe9"
+port_dhcp_server="\x00\x43"
+port_dhcp_client="\x00\x44"
+port_dhcp6_client="\x02\x22"
+port_dhcp6_server="\x02\x23"
+
+# --- DNS and mDNS -----------------------------------------------------------
+# Header flags, the compression pointer to the question name at offset 12, the
+# record types and classes, and the exact names the harness resolves and serves.
+dns_flags_response="\x81\x80"
+dns_flags_authoritative="\x84\x00"
+dns_name_ptr="\xc0\x0c"
+dns_type_a="\x00\x01"
+dns_type_ns="\x00\x02"
+dns_type_cname="\x00\x05"
+dns_type_soa="\x00\x06"
+dns_type_ptr="\x00\x0c"
+dns_type_txt="\x00\x10"
+dns_type_aaaa="\x00\x1c"
+dns_type_srv="\x00\x21"
+dns_type_opt="\x00\x29"
+dns_type_nsec="\x00\x2f"
+dns_class_in="\x00\x01"
+dns_class_in_flush="\x80\x01"
+dns_name_a="\x04fuzz\x04lwip\x07example\x00"
+dns_name_aaaa="\x05fuzz6\x04lwip\x07example\x00"
+mdns_name_http="\x05_http\x04_tcp\x05local\x00"
+mdns_name_ipp="\x04_ipp\x04_tcp\x05local\x00"
+mdns_name_services="\x09_services\x07_dns-sd\x04_udp\x05local\x00"
+mdns_instance="\x07fuzzsvc"
+mdns_host="\x08lwipfuzz\x05local\x00"
+
+# --- DHCPv4 -----------------------------------------------------------------
+# BOOTP reply op, the magic cookie, and the option 53 message types plus the
+# option codes a reply carries.
+dhcp_op_reply="\x02"
+dhcp_magic="\x63\x82\x53\x63"
+dhcp_msg_offer="\x35\x01\x02"
+dhcp_msg_ack="\x35\x01\x05"
+dhcp_msg_nak="\x35\x01\x06"
+dhcp_opt_subnet_mask="\x01\x04"
+dhcp_opt_router="\x03\x04"
+dhcp_opt_dns_server="\x06\x04"
+dhcp_opt_lease_time="\x33\x04"
+dhcp_opt_server_id="\x36\x04"
+dhcp_opt_end="\xff"
+
+# --- DHCPv6 -----------------------------------------------------------------
+dhcp6_msg_advertise="\x02"
+dhcp6_msg_reply="\x07"
+dhcp6_msg_reconfigure="\x0a"
+dhcp6_opt_clientid="\x00\x01"
+dhcp6_opt_serverid="\x00\x02"
+dhcp6_opt_ia_na="\x00\x03"
+dhcp6_opt_ia_addr="\x00\x05"
+dhcp6_opt_status="\x00\x0d"
+dhcp6_opt_dns_servers="\x00\x17"

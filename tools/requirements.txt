@@ -1,0 +1,4 @@
+# Python tools used by this project, pinned to the versions it was tested with.
+scapy==2.8.0
+matplotlib==3.11.2
+ruff==0.16.9

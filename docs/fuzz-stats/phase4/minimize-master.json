@@ -1,0 +1,47 @@
+{
+  "campaign": "phase4",
+  "flavor": "master",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "binary_sha256": "ce7be460cf9f6bc3ba26cc54fd6d797a39fea492adb87e8aa0667476cb4ddddc",
+  "edge_counters": 11290,
+  "before": {
+    "flavor": "master",
+    "binary": "build/master/fuzz_lwip",
+    "binary_sha256": "ce7be460cf9f6bc3ba26cc54fd6d797a39fea492adb87e8aa0667476cb4ddddc",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "edge_counters": 11290,
+    "input_dirs": {
+      "corpus/seed": 17,
+      "out/fuzz/phase4/master/corpus": 1676
+    },
+    "files": 1693,
+    "files_kept_by_merge": 1376,
+    "edges": 2773,
+    "edge_count_features": 9875,
+    "stack_depth_features": 22,
+    "libfuzzer_features": 9897,
+    "edges_sha256": "33c6897dd28880c3e65fc7c5ffce5a362701f9d2738726d966824e29633117c7",
+    "edge_count_features_sha256": "59ba8a5d29d77f2117d6b0f6a700bcd5245f4367f7529df1178a0b89adebeeb8"
+  },
+  "after": {
+    "flavor": "master",
+    "binary": "build/master/fuzz_lwip",
+    "binary_sha256": "ce7be460cf9f6bc3ba26cc54fd6d797a39fea492adb87e8aa0667476cb4ddddc",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "edge_counters": 11290,
+    "input_dirs": {
+      "corpus/min/master": 1376
+    },
+    "files": 1376,
+    "files_kept_by_merge": 1364,
+    "edges": 2773,
+    "edge_count_features": 9875,
+    "stack_depth_features": 22,
+    "libfuzzer_features": 9897,
+    "edges_sha256": "33c6897dd28880c3e65fc7c5ffce5a362701f9d2738726d966824e29633117c7",
+    "edge_count_features_sha256": "59ba8a5d29d77f2117d6b0f6a700bcd5245f4367f7529df1178a0b89adebeeb8"
+  },
+  "edges_equal": true,
+  "edge_count_features_equal": true,
+  "files_kept_by_a_second_merge": 1364
+}

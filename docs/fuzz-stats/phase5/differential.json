@@ -1,0 +1,3814 @@
+{
+  "nxp_commit": "d9c988d790882bfa70f1088153a3aeaca59b8257",
+  "merge_base": "3d896ba0a37ff3ce73270ca5e230707fe47f60e3",
+  "inputs": {
+    "nxp": 2372,
+    "master": 2804,
+    "upstream": 2392
+  },
+  "note": "Corpora: for each tree, the seed corpus and the corpora of its five phase5 trials, merged with libFuzzer -merge=1.",
+  "changes": {
+    "changed": {
+      "src/api/sockets.c": 40,
+      "src/apps/altcp_tls/altcp_tls_mbedtls.c": 226,
+      "src/apps/altcp_tls/altcp_tls_mbedtls_mem.c": 2,
+      "src/apps/altcp_tls/altcp_tls_mbedtls_structs.h": 2,
+      "src/apps/httpsrv/httpsrv.c": 262,
+      "src/apps/httpsrv/httpsrv.h": 280,
+      "src/apps/httpsrv/httpsrv_base64.c": 190,
+      "src/apps/httpsrv/httpsrv_base64.h": 33,
+      "src/apps/httpsrv/httpsrv_config.h": 125,
+      "src/apps/httpsrv/httpsrv_fs.c": 434,
+      "src/apps/httpsrv/httpsrv_fs.h": 141,
+      "src/apps/httpsrv/httpsrv_port.h": 17,
+      "src/apps/httpsrv/httpsrv_prv.h": 241,
+      "src/apps/httpsrv/httpsrv_script.c": 276,
+      "src/apps/httpsrv/httpsrv_script.h": 33,
+      "src/apps/httpsrv/httpsrv_sha1.c": 249,
+      "src/apps/httpsrv/httpsrv_sha1.h": 40,
+      "src/apps/httpsrv/httpsrv_supp.c": 1785,
+      "src/apps/httpsrv/httpsrv_supp.h": 62,
+      "src/apps/httpsrv/httpsrv_task.c": 870,
+      "src/apps/httpsrv/httpsrv_tls.c": 278,
+      "src/apps/httpsrv/httpsrv_tls.h": 77,
+      "src/apps/httpsrv/httpsrv_utf8.c": 94,
+      "src/apps/httpsrv/httpsrv_utf8.h": 87,
+      "src/apps/httpsrv/httpsrv_ws.c": 1219,
+      "src/apps/httpsrv/httpsrv_ws.h": 108,
+      "src/apps/httpsrv/httpsrv_ws_api.c": 88,
+      "src/apps/httpsrv/httpsrv_ws_prv.h": 269,
+      "src/apps/httpsrv/mkfs/mkfs.pl": 232,
+      "src/apps/lwiperf/lwiperf.c": 1229,
+      "src/apps/mdns/mdns.c": 62,
+      "src/apps/mdns/mdns_domain.c": 11,
+      "src/apps/mdns/mdns_out.c": 67,
+      "src/core/dns.c": 41,
+      "src/core/inet_chksum.c": 4,
+      "src/core/init.c": 5,
+      "src/core/ipv4/dhcp.c": 67,
+      "src/core/ipv4/icmp.c": 3,
+      "src/core/ipv4/igmp.c": 44,
+      "src/core/ipv4/ip4.c": 7,
+      "src/core/ipv4/ip4_frag.c": 38,
+      "src/core/ipv6/dhcp6.c": 1335,
+      "src/core/ipv6/icmp6.c": 9,
+      "src/core/ipv6/ip6.c": 25,
+      "src/core/ipv6/ip6_addr.c": 66,
+      "src/core/ipv6/ip6_frag.c": 36,
+      "src/core/ipv6/mld6.c": 605,
+      "src/core/ipv6/nd6.c": 779,
+      "src/core/netif.c": 12,
+      "src/core/tcp.c": 32,
+      "src/core/timeouts.c": 17,
+      "src/include/lwip/apps/httpd_opts.h": 2,
+      "src/include/lwip/apps/lwiperf.h": 44,
+      "src/include/lwip/apps/mdns_out.h": 5,
+      "src/include/lwip/dhcp.h": 8,
+      "src/include/lwip/dhcp6.h": 56,
+      "src/include/lwip/ip4.h": 3,
+      "src/include/lwip/ip4_addr.h": 5,
+      "src/include/lwip/ip6_addr.h": 8,
+      "src/include/lwip/mld6.h": 26,
+      "src/include/lwip/nd6.h": 10,
+      "src/include/lwip/netif.h": 37,
+      "src/include/lwip/opt.h": 165,
+      "src/include/lwip/priv/nd6_priv.h": 11,
+      "src/include/lwip/priv/tcp_priv.h": 5,
+      "src/include/lwip/prot/dhcp6.h": 117,
+      "src/include/lwip/prot/icmp6.h": 3,
+      "src/include/lwip/prot/mld6.h": 48,
+      "src/include/lwip/sockets.h": 10,
+      "src/include/lwip/tcp.h": 8,
+      "src/include/lwip/timeouts.h": 1,
+      "src/netif/ethernet.c": 2,
+      "src/netif/lowpan6.c": 2,
+      "src/netif/lowpan6_common.c": 37,
+      "src/netif/slipif.c": 4
+    },
+    "new": [
+      "src/apps/httpsrv/httpsrv.c",
+      "src/apps/httpsrv/httpsrv.h",
+      "src/apps/httpsrv/httpsrv_base64.c",
+      "src/apps/httpsrv/httpsrv_base64.h",
+      "src/apps/httpsrv/httpsrv_config.h",
+      "src/apps/httpsrv/httpsrv_fs.c",
+      "src/apps/httpsrv/httpsrv_fs.h",
+      "src/apps/httpsrv/httpsrv_port.h",
+      "src/apps/httpsrv/httpsrv_prv.h",
+      "src/apps/httpsrv/httpsrv_script.c",
+      "src/apps/httpsrv/httpsrv_script.h",
+      "src/apps/httpsrv/httpsrv_sha1.c",
+      "src/apps/httpsrv/httpsrv_sha1.h",
+      "src/apps/httpsrv/httpsrv_supp.c",
+      "src/apps/httpsrv/httpsrv_supp.h",
+      "src/apps/httpsrv/httpsrv_task.c",
+      "src/apps/httpsrv/httpsrv_tls.c",
+      "src/apps/httpsrv/httpsrv_tls.h",
+      "src/apps/httpsrv/httpsrv_utf8.c",
+      "src/apps/httpsrv/httpsrv_utf8.h",
+      "src/apps/httpsrv/httpsrv_ws.c",
+      "src/apps/httpsrv/httpsrv_ws.h",
+      "src/apps/httpsrv/httpsrv_ws_api.c",
+      "src/apps/httpsrv/httpsrv_ws_prv.h",
+      "src/apps/httpsrv/mkfs/mkfs.pl"
+    ],
+    "removed": [],
+    "lines": 12871
+  },
+  "computed_twice": true,
+  "trials": {
+    "name": "phase5",
+    "trials": {
+      "nxp": [
+        "phase5-t1",
+        "phase5-t2",
+        "phase5-t3",
+        "phase5-t4",
+        "phase5-t5"
+      ],
+      "master": [
+        "phase5-t1",
+        "phase5-t2",
+        "phase5-t3",
+        "phase5-t4",
+        "phase5-t5"
+      ],
+      "upstream": [
+        "phase5-t1",
+        "phase5-t2",
+        "phase5-t3",
+        "phase5-t4",
+        "phase5-t5"
+      ]
+    },
+    "nxp_executable": 1596,
+    "nxp_functions": 98,
+    "nxp_reached": {
+      "trials": 5,
+      "values": [
+        871,
+        852,
+        907,
+        888,
+        848
+      ],
+      "min": 848,
+      "max": 907,
+      "median": 871,
+      "mean": 873.2,
+      "stdev": 24.8
+    },
+    "nxp_functions_reached": {
+      "trials": 5,
+      "values": [
+        60,
+        60,
+        62,
+        60,
+        60
+      ],
+      "min": 60,
+      "max": 62,
+      "median": 60,
+      "mean": 60.4,
+      "stdev": 0.9
+    },
+    "whole_file": {
+      "src/apps/mdns/mdns.c": {
+        "nxp": {
+          "lines": 1770,
+          "covered": {
+            "trials": 5,
+            "values": [
+              774,
+              636,
+              798,
+              770,
+              778
+            ],
+            "min": 636,
+            "max": 798,
+            "median": 774,
+            "mean": 751.2,
+            "stdev": 65.3
+          }
+        },
+        "master": {
+          "lines": 1746,
+          "covered": {
+            "trials": 5,
+            "values": [
+              590,
+              659,
+              650,
+              769,
+              787
+            ],
+            "min": 590,
+            "max": 787,
+            "median": 659,
+            "mean": 691.0,
+            "stdev": 84.0
+          }
+        },
+        "upstream": {
+          "lines": 1728,
+          "covered": {
+            "trials": 5,
+            "values": [
+              803,
+              794,
+              897,
+              782,
+              770
+            ],
+            "min": 770,
+            "max": 897,
+            "median": 794,
+            "mean": 809.2,
+            "stdev": 50.6
+          }
+        }
+      },
+      "src/apps/mdns/mdns_domain.c": {
+        "nxp": {
+          "lines": 353,
+          "covered": {
+            "trials": 5,
+            "values": [
+              307,
+              276,
+              307,
+              307,
+              307
+            ],
+            "min": 276,
+            "max": 307,
+            "median": 307,
+            "mean": 300.8,
+            "stdev": 13.9
+          }
+        },
+        "master": {
+          "lines": 358,
+          "covered": {
+            "trials": 5,
+            "values": [
+              277,
+              281,
+              287,
+              312,
+              310
+            ],
+            "min": 277,
+            "max": 312,
+            "median": 287,
+            "mean": 293.4,
+            "stdev": 16.5
+          }
+        },
+        "upstream": {
+          "lines": 358,
+          "covered": {
+            "trials": 5,
+            "values": [
+              310,
+              310,
+              312,
+              306,
+              306
+            ],
+            "min": 306,
+            "max": 312,
+            "median": 310,
+            "mean": 308.8,
+            "stdev": 2.7
+          }
+        }
+      },
+      "src/apps/mdns/mdns_out.c": {
+        "nxp": {
+          "lines": 719,
+          "covered": {
+            "trials": 5,
+            "values": [
+              421,
+              421,
+              432,
+              421,
+              421
+            ],
+            "min": 421,
+            "max": 432,
+            "median": 421,
+            "mean": 423.2,
+            "stdev": 4.9
+          }
+        },
+        "master": {
+          "lines": 689,
+          "covered": {
+            "trials": 5,
+            "values": [
+              421,
+              421,
+              421,
+              421,
+              432
+            ],
+            "min": 421,
+            "max": 432,
+            "median": 421,
+            "mean": 423.2,
+            "stdev": 4.9
+          }
+        },
+        "upstream": {
+          "lines": 689,
+          "covered": {
+            "trials": 5,
+            "values": [
+              432,
+              432,
+              432,
+              432,
+              421
+            ],
+            "min": 421,
+            "max": 432,
+            "median": 432,
+            "mean": 429.8,
+            "stdev": 4.9
+          }
+        }
+      },
+      "src/core/dns.c": {
+        "nxp": {
+          "lines": 670,
+          "covered": {
+            "trials": 5,
+            "values": [
+              383,
+              381,
+              394,
+              387,
+              390
+            ],
+            "min": 381,
+            "max": 394,
+            "median": 387,
+            "mean": 387.0,
+            "stdev": 5.2
+          }
+        },
+        "master": {
+          "lines": 670,
+          "covered": {
+            "trials": 5,
+            "values": [
+              394,
+              400,
+              392,
+              401,
+              394
+            ],
+            "min": 392,
+            "max": 401,
+            "median": 394,
+            "mean": 396.2,
+            "stdev": 4.0
+          }
+        },
+        "upstream": {
+          "lines": 670,
+          "covered": {
+            "trials": 5,
+            "values": [
+              393,
+              401,
+              395,
+              397,
+              395
+            ],
+            "min": 393,
+            "max": 401,
+            "median": 395,
+            "mean": 396.2,
+            "stdev": 3.0
+          }
+        }
+      },
+      "src/core/inet_chksum.c": {
+        "nxp": {
+          "lines": 189,
+          "covered": {
+            "trials": 5,
+            "values": [
+              92,
+              92,
+              92,
+              92,
+              92
+            ],
+            "min": 92,
+            "max": 92,
+            "median": 92,
+            "mean": 92.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 189,
+          "covered": {
+            "trials": 5,
+            "values": [
+              92,
+              92,
+              92,
+              92,
+              92
+            ],
+            "min": 92,
+            "max": 92,
+            "median": 92,
+            "mean": 92.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 189,
+          "covered": {
+            "trials": 5,
+            "values": [
+              92,
+              92,
+              92,
+              92,
+              92
+            ],
+            "min": 92,
+            "max": 92,
+            "median": 92,
+            "mean": 92.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/core/init.c": {
+        "nxp": {
+          "lines": 35,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 36,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 36,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/core/ipv4/dhcp.c": {
+        "nxp": {
+          "lines": 1045,
+          "covered": {
+            "trials": 5,
+            "values": [
+              523,
+              519,
+              528,
+              537,
+              541
+            ],
+            "min": 519,
+            "max": 541,
+            "median": 528,
+            "mean": 529.6,
+            "stdev": 9.3
+          }
+        },
+        "master": {
+          "lines": 1042,
+          "covered": {
+            "trials": 5,
+            "values": [
+              516,
+              516,
+              396,
+              516,
+              508
+            ],
+            "min": 396,
+            "max": 516,
+            "median": 516,
+            "mean": 490.4,
+            "stdev": 52.9
+          }
+        },
+        "upstream": {
+          "lines": 1028,
+          "covered": {
+            "trials": 5,
+            "values": [
+              512,
+              519,
+              514,
+              517,
+              518
+            ],
+            "min": 512,
+            "max": 519,
+            "median": 517,
+            "mean": 516.0,
+            "stdev": 2.9
+          }
+        }
+      },
+      "src/core/ipv4/icmp.c": {
+        "nxp": {
+          "lines": 204,
+          "covered": {
+            "trials": 5,
+            "values": [
+              134,
+              140,
+              152,
+              152,
+              152
+            ],
+            "min": 134,
+            "max": 152,
+            "median": 152,
+            "mean": 146.0,
+            "stdev": 8.5
+          }
+        },
+        "master": {
+          "lines": 209,
+          "covered": {
+            "trials": 5,
+            "values": [
+              154,
+              158,
+              157,
+              158,
+              158
+            ],
+            "min": 154,
+            "max": 158,
+            "median": 158,
+            "mean": 157.0,
+            "stdev": 1.7
+          }
+        },
+        "upstream": {
+          "lines": 209,
+          "covered": {
+            "trials": 5,
+            "values": [
+              157,
+              148,
+              157,
+              161,
+              157
+            ],
+            "min": 148,
+            "max": 161,
+            "median": 157,
+            "mean": 156.0,
+            "stdev": 4.8
+          }
+        }
+      },
+      "src/core/ipv4/igmp.c": {
+        "nxp": {
+          "lines": 367,
+          "covered": {
+            "trials": 5,
+            "values": [
+              80,
+              80,
+              80,
+              85,
+              80
+            ],
+            "min": 80,
+            "max": 85,
+            "median": 80,
+            "mean": 81.0,
+            "stdev": 2.2
+          }
+        },
+        "master": {
+          "lines": 374,
+          "covered": {
+            "trials": 5,
+            "values": [
+              85,
+              85,
+              85,
+              90,
+              85
+            ],
+            "min": 85,
+            "max": 90,
+            "median": 85,
+            "mean": 86.0,
+            "stdev": 2.2
+          }
+        },
+        "upstream": {
+          "lines": 374,
+          "covered": {
+            "trials": 5,
+            "values": [
+              85,
+              85,
+              85,
+              85,
+              85
+            ],
+            "min": 85,
+            "max": 85,
+            "median": 85,
+            "mean": 85.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/core/ipv4/ip4.c": {
+        "nxp": {
+          "lines": 404,
+          "covered": {
+            "trials": 5,
+            "values": [
+              334,
+              334,
+              332,
+              334,
+              334
+            ],
+            "min": 332,
+            "max": 334,
+            "median": 334,
+            "mean": 333.6,
+            "stdev": 0.9
+          }
+        },
+        "master": {
+          "lines": 410,
+          "covered": {
+            "trials": 5,
+            "values": [
+              340,
+              340,
+              340,
+              342,
+              340
+            ],
+            "min": 340,
+            "max": 342,
+            "median": 340,
+            "mean": 340.4,
+            "stdev": 0.9
+          }
+        },
+        "upstream": {
+          "lines": 397,
+          "covered": {
+            "trials": 5,
+            "values": [
+              327,
+              327,
+              327,
+              321,
+              327
+            ],
+            "min": 321,
+            "max": 327,
+            "median": 327,
+            "mean": 325.8,
+            "stdev": 2.7
+          }
+        }
+      },
+      "src/core/ipv4/ip4_frag.c": {
+        "nxp": {
+          "lines": 479,
+          "covered": {
+            "trials": 5,
+            "values": [
+              319,
+              289,
+              322,
+              306,
+              330
+            ],
+            "min": 289,
+            "max": 330,
+            "median": 319,
+            "mean": 313.2,
+            "stdev": 16.1
+          }
+        },
+        "master": {
+          "lines": 479,
+          "covered": {
+            "trials": 5,
+            "values": [
+              340,
+              322,
+              309,
+              385,
+              329
+            ],
+            "min": 309,
+            "max": 385,
+            "median": 329,
+            "mean": 337.0,
+            "stdev": 29.1
+          }
+        },
+        "upstream": {
+          "lines": 477,
+          "covered": {
+            "trials": 5,
+            "values": [
+              328,
+              333,
+              307,
+              318,
+              292
+            ],
+            "min": 292,
+            "max": 333,
+            "median": 318,
+            "mean": 315.6,
+            "stdev": 16.5
+          }
+        }
+      },
+      "src/core/ipv6/dhcp6.c": {
+        "nxp": {
+          "lines": 1014,
+          "covered": {
+            "trials": 5,
+            "values": [
+              519,
+              528,
+              500,
+              534,
+              525
+            ],
+            "min": 500,
+            "max": 534,
+            "median": 525,
+            "mean": 521.2,
+            "stdev": 13.0
+          }
+        },
+        "master": {
+          "lines": 399,
+          "covered": {
+            "trials": 5,
+            "values": [
+              281,
+              287,
+              283,
+              285,
+              285
+            ],
+            "min": 281,
+            "max": 287,
+            "median": 285,
+            "mean": 284.2,
+            "stdev": 2.3
+          }
+        },
+        "upstream": {
+          "lines": 399,
+          "covered": {
+            "trials": 5,
+            "values": [
+              281,
+              281,
+              281,
+              285,
+              285
+            ],
+            "min": 281,
+            "max": 285,
+            "median": 281,
+            "mean": 282.6,
+            "stdev": 2.2
+          }
+        }
+      },
+      "src/core/ipv6/icmp6.c": {
+        "nxp": {
+          "lines": 145,
+          "covered": {
+            "trials": 5,
+            "values": [
+              101,
+              101,
+              101,
+              103,
+              103
+            ],
+            "min": 101,
+            "max": 103,
+            "median": 101,
+            "mean": 101.8,
+            "stdev": 1.1
+          }
+        },
+        "master": {
+          "lines": 146,
+          "covered": {
+            "trials": 5,
+            "values": [
+              120,
+              103,
+              120,
+              105,
+              120
+            ],
+            "min": 103,
+            "max": 120,
+            "median": 120,
+            "mean": 113.6,
+            "stdev": 8.8
+          }
+        },
+        "upstream": {
+          "lines": 146,
+          "covered": {
+            "trials": 5,
+            "values": [
+              105,
+              103,
+              105,
+              103,
+              103
+            ],
+            "min": 103,
+            "max": 105,
+            "median": 103,
+            "mean": 103.8,
+            "stdev": 1.1
+          }
+        }
+      },
+      "src/core/ipv6/ip6.c": {
+        "nxp": {
+          "lines": 677,
+          "covered": {
+            "trials": 5,
+            "values": [
+              544,
+              565,
+              542,
+              532,
+              542
+            ],
+            "min": 532,
+            "max": 565,
+            "median": 542,
+            "mean": 545.0,
+            "stdev": 12.1
+          }
+        },
+        "master": {
+          "lines": 692,
+          "covered": {
+            "trials": 5,
+            "values": [
+              551,
+              579,
+              553,
+              576,
+              568
+            ],
+            "min": 551,
+            "max": 579,
+            "median": 568,
+            "mean": 565.4,
+            "stdev": 12.9
+          }
+        },
+        "upstream": {
+          "lines": 677,
+          "covered": {
+            "trials": 5,
+            "values": [
+              560,
+              560,
+              561,
+              564,
+              565
+            ],
+            "min": 560,
+            "max": 565,
+            "median": 561,
+            "mean": 562.0,
+            "stdev": 2.3
+          }
+        }
+      },
+      "src/core/ipv6/ip6_addr.c": {
+        "nxp": {
+          "lines": 260,
+          "covered": {
+            "trials": 5,
+            "values": [
+              19,
+              19,
+              16,
+              19,
+              13
+            ],
+            "min": 13,
+            "max": 19,
+            "median": 19,
+            "mean": 17.2,
+            "stdev": 2.7
+          }
+        },
+        "master": {
+          "lines": 221,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 221,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/core/ipv6/ip6_frag.c": {
+        "nxp": {
+          "lines": 459,
+          "covered": {
+            "trials": 5,
+            "values": [
+              207,
+              207,
+              207,
+              204,
+              207
+            ],
+            "min": 204,
+            "max": 207,
+            "median": 207,
+            "mean": 206.4,
+            "stdev": 1.3
+          }
+        },
+        "master": {
+          "lines": 459,
+          "covered": {
+            "trials": 5,
+            "values": [
+              267,
+              252,
+              263,
+              249,
+              246
+            ],
+            "min": 246,
+            "max": 267,
+            "median": 252,
+            "mean": 255.4,
+            "stdev": 9.1
+          }
+        },
+        "upstream": {
+          "lines": 457,
+          "covered": {
+            "trials": 5,
+            "values": [
+              207,
+              204,
+              218,
+              207,
+              207
+            ],
+            "min": 204,
+            "max": 218,
+            "median": 207,
+            "mean": 208.6,
+            "stdev": 5.4
+          }
+        }
+      },
+      "src/core/ipv6/mld6.c": {
+        "nxp": {
+          "lines": 482,
+          "covered": {
+            "trials": 5,
+            "values": [
+              254,
+              215,
+              312,
+              253,
+              230
+            ],
+            "min": 215,
+            "max": 312,
+            "median": 253,
+            "mean": 252.8,
+            "stdev": 36.9
+          }
+        },
+        "master": {
+          "lines": 285,
+          "covered": {
+            "trials": 5,
+            "values": [
+              163,
+              163,
+              165,
+              169,
+              165
+            ],
+            "min": 163,
+            "max": 169,
+            "median": 165,
+            "mean": 165.0,
+            "stdev": 2.4
+          }
+        },
+        "upstream": {
+          "lines": 285,
+          "covered": {
+            "trials": 5,
+            "values": [
+              148,
+              165,
+              163,
+              176,
+              148
+            ],
+            "min": 148,
+            "max": 176,
+            "median": 163,
+            "mean": 160.0,
+            "stdev": 12.0
+          }
+        }
+      },
+      "src/core/ipv6/nd6.c": {
+        "nxp": {
+          "lines": 1479,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1184,
+              1113,
+              1104,
+              1115,
+              1164
+            ],
+            "min": 1104,
+            "max": 1184,
+            "median": 1115,
+            "mean": 1136.0,
+            "stdev": 35.6
+          }
+        },
+        "master": {
+          "lines": 1366,
+          "covered": {
+            "trials": 5,
+            "values": [
+              984,
+              1004,
+              1054,
+              1024,
+              985
+            ],
+            "min": 984,
+            "max": 1054,
+            "median": 1004,
+            "mean": 1010.2,
+            "stdev": 29.4
+          }
+        },
+        "upstream": {
+          "lines": 1364,
+          "covered": {
+            "trials": 5,
+            "values": [
+              981,
+              998,
+              989,
+              1031,
+              997
+            ],
+            "min": 981,
+            "max": 1031,
+            "median": 997,
+            "mean": 999.2,
+            "stdev": 19.1
+          }
+        }
+      },
+      "src/core/netif.c": {
+        "nxp": {
+          "lines": 769,
+          "covered": {
+            "trials": 5,
+            "values": [
+              109,
+              99,
+              109,
+              150,
+              150
+            ],
+            "min": 99,
+            "max": 150,
+            "median": 109,
+            "mean": 123.4,
+            "stdev": 24.6
+          }
+        },
+        "master": {
+          "lines": 771,
+          "covered": {
+            "trials": 5,
+            "values": [
+              109,
+              109,
+              109,
+              109,
+              109
+            ],
+            "min": 109,
+            "max": 109,
+            "median": 109,
+            "mean": 109.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 766,
+          "covered": {
+            "trials": 5,
+            "values": [
+              99,
+              109,
+              99,
+              150,
+              99
+            ],
+            "min": 99,
+            "max": 150,
+            "median": 99,
+            "mean": 111.2,
+            "stdev": 22.1
+          }
+        }
+      },
+      "src/core/tcp.c": {
+        "nxp": {
+          "lines": 1204,
+          "covered": {
+            "trials": 5,
+            "values": [
+              519,
+              494,
+              501,
+              503,
+              517
+            ],
+            "min": 494,
+            "max": 519,
+            "median": 503,
+            "mean": 506.8,
+            "stdev": 10.8
+          }
+        },
+        "master": {
+          "lines": 1204,
+          "covered": {
+            "trials": 5,
+            "values": [
+              519,
+              501,
+              540,
+              519,
+              519
+            ],
+            "min": 501,
+            "max": 540,
+            "median": 519,
+            "mean": 519.6,
+            "stdev": 13.8
+          }
+        },
+        "upstream": {
+          "lines": 1204,
+          "covered": {
+            "trials": 5,
+            "values": [
+              494,
+              503,
+              489,
+              517,
+              496
+            ],
+            "min": 489,
+            "max": 517,
+            "median": 496,
+            "mean": 499.8,
+            "stdev": 10.8
+          }
+        }
+      },
+      "src/core/timeouts.c": {
+        "nxp": {
+          "lines": 157,
+          "covered": {
+            "trials": 5,
+            "values": [
+              104,
+              104,
+              104,
+              104,
+              104
+            ],
+            "min": 104,
+            "max": 104,
+            "median": 104,
+            "mean": 104.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 151,
+          "covered": {
+            "trials": 5,
+            "values": [
+              107,
+              102,
+              107,
+              107,
+              107
+            ],
+            "min": 102,
+            "max": 107,
+            "median": 107,
+            "mean": 106.0,
+            "stdev": 2.2
+          }
+        },
+        "upstream": {
+          "lines": 149,
+          "covered": {
+            "trials": 5,
+            "values": [
+              102,
+              105,
+              105,
+              105,
+              102
+            ],
+            "min": 102,
+            "max": 105,
+            "median": 105,
+            "mean": 103.8,
+            "stdev": 1.6
+          }
+        }
+      },
+      "src/include/lwip/apps/mdns_out.h": {
+        "nxp": {
+          "lines": 13,
+          "covered": {
+            "trials": 5,
+            "values": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "min": 13,
+            "max": 13,
+            "median": 13,
+            "mean": 13.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 13,
+          "covered": {
+            "trials": 5,
+            "values": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "min": 13,
+            "max": 13,
+            "median": 13,
+            "mean": 13.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 13,
+          "covered": {
+            "trials": 5,
+            "values": [
+              13,
+              13,
+              13,
+              13,
+              13
+            ],
+            "min": 13,
+            "max": 13,
+            "median": 13,
+            "mean": 13.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/dhcp.h": {
+        "nxp": {
+          "lines": 5,
+          "covered": {
+            "trials": 5,
+            "values": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "min": 3,
+            "max": 3,
+            "median": 3,
+            "mean": 3.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 5,
+          "covered": {
+            "trials": 5,
+            "values": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "min": 3,
+            "max": 3,
+            "median": 3,
+            "mean": 3.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 5,
+          "covered": {
+            "trials": 5,
+            "values": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "min": 3,
+            "max": 3,
+            "median": 3,
+            "mean": 3.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/dhcp6.h": {
+        "nxp": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/ip4.h": {
+        "nxp": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/ip4_addr.h": {
+        "nxp": {
+          "lines": 29,
+          "covered": {
+            "trials": 5,
+            "values": [
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "min": 23,
+            "max": 23,
+            "median": 23,
+            "mean": 23.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 30,
+          "covered": {
+            "trials": 5,
+            "values": [
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "min": 23,
+            "max": 23,
+            "median": 23,
+            "mean": 23.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 29,
+          "covered": {
+            "trials": 5,
+            "values": [
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            "min": 23,
+            "max": 23,
+            "median": 23,
+            "mean": 23.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/ip6_addr.h": {
+        "nxp": {
+          "lines": 114,
+          "covered": {
+            "trials": 5,
+            "values": [
+              109,
+              109,
+              108,
+              108,
+              108
+            ],
+            "min": 108,
+            "max": 109,
+            "median": 108,
+            "mean": 108.4,
+            "stdev": 0.5
+          }
+        },
+        "master": {
+          "lines": 114,
+          "covered": {
+            "trials": 5,
+            "values": [
+              109,
+              109,
+              108,
+              108,
+              108
+            ],
+            "min": 108,
+            "max": 109,
+            "median": 108,
+            "mean": 108.4,
+            "stdev": 0.5
+          }
+        },
+        "upstream": {
+          "lines": 114,
+          "covered": {
+            "trials": 5,
+            "values": [
+              108,
+              108,
+              108,
+              108,
+              109
+            ],
+            "min": 108,
+            "max": 109,
+            "median": 108,
+            "mean": 108.2,
+            "stdev": 0.4
+          }
+        }
+      },
+      "src/include/lwip/mld6.h": {
+        "nxp": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/nd6.h": {
+        "nxp": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/netif.h": {
+        "nxp": {
+          "lines": 41,
+          "covered": {
+            "trials": 5,
+            "values": [
+              32,
+              32,
+              32,
+              33,
+              33
+            ],
+            "min": 32,
+            "max": 33,
+            "median": 32,
+            "mean": 32.4,
+            "stdev": 0.5
+          }
+        },
+        "master": {
+          "lines": 41,
+          "covered": {
+            "trials": 5,
+            "values": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "min": 32,
+            "max": 32,
+            "median": 32,
+            "mean": 32.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 41,
+          "covered": {
+            "trials": 5,
+            "values": [
+              32,
+              32,
+              32,
+              34,
+              32
+            ],
+            "min": 32,
+            "max": 34,
+            "median": 32,
+            "mean": 32.4,
+            "stdev": 0.9
+          }
+        }
+      },
+      "src/include/lwip/opt.h": {
+        "nxp": {
+          "lines": 39,
+          "covered": {
+            "trials": 5,
+            "values": [
+              35,
+              35,
+              35,
+              35,
+              35
+            ],
+            "min": 35,
+            "max": 35,
+            "median": 35,
+            "mean": 35.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 38,
+          "covered": {
+            "trials": 5,
+            "values": [
+              35,
+              35,
+              35,
+              35,
+              35
+            ],
+            "min": 35,
+            "max": 35,
+            "median": 35,
+            "mean": 35.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 38,
+          "covered": {
+            "trials": 5,
+            "values": [
+              35,
+              35,
+              35,
+              35,
+              35
+            ],
+            "min": 35,
+            "max": 35,
+            "median": 35,
+            "mean": 35.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/priv/nd6_priv.h": {
+        "nxp": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 2,
+          "covered": {
+            "trials": 5,
+            "values": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "min": 2,
+            "max": 2,
+            "median": 2,
+            "mean": 2.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/priv/tcp_priv.h": {
+        "nxp": {
+          "lines": 133,
+          "covered": {
+            "trials": 5,
+            "values": [
+              124,
+              121,
+              123,
+              120,
+              121
+            ],
+            "min": 120,
+            "max": 124,
+            "median": 121,
+            "mean": 121.8,
+            "stdev": 1.6
+          }
+        },
+        "master": {
+          "lines": 133,
+          "covered": {
+            "trials": 5,
+            "values": [
+              124,
+              123,
+              124,
+              124,
+              124
+            ],
+            "min": 123,
+            "max": 124,
+            "median": 124,
+            "mean": 123.8,
+            "stdev": 0.4
+          }
+        },
+        "upstream": {
+          "lines": 133,
+          "covered": {
+            "trials": 5,
+            "values": [
+              121,
+              120,
+              123,
+              124,
+              122
+            ],
+            "min": 120,
+            "max": 124,
+            "median": 122,
+            "mean": 122.0,
+            "stdev": 1.6
+          }
+        }
+      },
+      "src/include/lwip/prot/dhcp6.h": {
+        "nxp": {
+          "lines": 21,
+          "covered": {
+            "trials": 5,
+            "values": [
+              13,
+              14,
+              13,
+              14,
+              13
+            ],
+            "min": 13,
+            "max": 14,
+            "median": 13,
+            "mean": 13.4,
+            "stdev": 0.5
+          }
+        },
+        "master": {
+          "lines": 9,
+          "covered": {
+            "trials": 5,
+            "values": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "min": 8,
+            "max": 8,
+            "median": 8,
+            "mean": 8.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 9,
+          "covered": {
+            "trials": 5,
+            "values": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "min": 8,
+            "max": 8,
+            "median": 8,
+            "mean": 8.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/prot/mld6.h": {
+        "nxp": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/tcp.h": {
+        "nxp": {
+          "lines": 33,
+          "covered": {
+            "trials": 5,
+            "values": [
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "min": 27,
+            "max": 27,
+            "median": 27,
+            "mean": 27.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 33,
+          "covered": {
+            "trials": 5,
+            "values": [
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "min": 27,
+            "max": 27,
+            "median": 27,
+            "mean": 27.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 33,
+          "covered": {
+            "trials": 5,
+            "values": [
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            "min": 27,
+            "max": 27,
+            "median": 27,
+            "mean": 27.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/include/lwip/timeouts.h": {
+        "nxp": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 1,
+          "covered": {
+            "trials": 5,
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "min": 0,
+            "max": 0,
+            "median": 0,
+            "mean": 0.0,
+            "stdev": 0.0
+          }
+        }
+      },
+      "src/netif/ethernet.c": {
+        "nxp": {
+          "lines": 124,
+          "covered": {
+            "trials": 5,
+            "values": [
+              96,
+              96,
+              96,
+              96,
+              96
+            ],
+            "min": 96,
+            "max": 96,
+            "median": 96,
+            "mean": 96.0,
+            "stdev": 0.0
+          }
+        },
+        "master": {
+          "lines": 124,
+          "covered": {
+            "trials": 5,
+            "values": [
+              96,
+              96,
+              96,
+              96,
+              96
+            ],
+            "min": 96,
+            "max": 96,
+            "median": 96,
+            "mean": 96.0,
+            "stdev": 0.0
+          }
+        },
+        "upstream": {
+          "lines": 124,
+          "covered": {
+            "trials": 5,
+            "values": [
+              96,
+              96,
+              96,
+              96,
+              96
+            ],
+            "min": 96,
+            "max": 96,
+            "median": 96,
+            "mean": 96.0,
+            "stdev": 0.0
+          }
+        }
+      }
+    }
+  },
+  "result": {
+    "files": [
+      {
+        "file": "src/apps/mdns/mdns.c",
+        "area": "apps/mdns",
+        "new_in_nxp": false,
+        "lines_changed": 62,
+        "executable": 39,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            806,
+            1770
+          ],
+          "master": [
+            800,
+            1746
+          ],
+          "upstream": [
+            924,
+            1728
+          ]
+        }
+      },
+      {
+        "file": "src/apps/mdns/mdns_domain.c",
+        "area": "apps/mdns",
+        "new_in_nxp": false,
+        "lines_changed": 11,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            307,
+            353
+          ],
+          "master": [
+            312,
+            358
+          ],
+          "upstream": [
+            312,
+            358
+          ]
+        }
+      },
+      {
+        "file": "src/apps/mdns/mdns_out.c",
+        "area": "apps/mdns",
+        "new_in_nxp": false,
+        "lines_changed": 67,
+        "executable": 30,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            432,
+            719
+          ],
+          "master": [
+            432,
+            689
+          ],
+          "upstream": [
+            432,
+            689
+          ]
+        }
+      },
+      {
+        "file": "src/core/dns.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 41,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            394,
+            670
+          ],
+          "master": [
+            404,
+            670
+          ],
+          "upstream": [
+            404,
+            670
+          ]
+        }
+      },
+      {
+        "file": "src/core/inet_chksum.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 4,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            92,
+            189
+          ],
+          "master": [
+            92,
+            189
+          ],
+          "upstream": [
+            92,
+            189
+          ]
+        }
+      },
+      {
+        "file": "src/core/init.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 5,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            0,
+            35
+          ],
+          "master": [
+            0,
+            36
+          ],
+          "upstream": [
+            0,
+            36
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "new_in_nxp": false,
+        "lines_changed": 67,
+        "executable": 16,
+        "reached": 9,
+        "whole_file": {
+          "nxp": [
+            542,
+            1045
+          ],
+          "master": [
+            517,
+            1042
+          ],
+          "upstream": [
+            533,
+            1028
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv4/icmp.c",
+        "area": "core/ipv4",
+        "new_in_nxp": false,
+        "lines_changed": 3,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            156,
+            204
+          ],
+          "master": [
+            159,
+            209
+          ],
+          "upstream": [
+            161,
+            209
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv4/igmp.c",
+        "area": "core/ipv4",
+        "new_in_nxp": false,
+        "lines_changed": 44,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            85,
+            367
+          ],
+          "master": [
+            90,
+            374
+          ],
+          "upstream": [
+            85,
+            374
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv4/ip4.c",
+        "area": "core/ipv4",
+        "new_in_nxp": false,
+        "lines_changed": 7,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            334,
+            404
+          ],
+          "master": [
+            342,
+            410
+          ],
+          "upstream": [
+            327,
+            397
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv4/ip4_frag.c",
+        "area": "core/ipv4",
+        "new_in_nxp": false,
+        "lines_changed": 38,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            335,
+            479
+          ],
+          "master": [
+            440,
+            479
+          ],
+          "upstream": [
+            333,
+            477
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 1335,
+        "executable": 843,
+        "reached": 435,
+        "whole_file": {
+          "nxp": [
+            534,
+            1014
+          ],
+          "master": [
+            287,
+            399
+          ],
+          "upstream": [
+            285,
+            399
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/icmp6.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 9,
+        "executable": 2,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            101,
+            145
+          ],
+          "master": [
+            120,
+            146
+          ],
+          "upstream": [
+            103,
+            146
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/ip6.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 25,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            567,
+            677
+          ],
+          "master": [
+            589,
+            692
+          ],
+          "upstream": [
+            568,
+            677
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/ip6_addr.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 66,
+        "executable": 39,
+        "reached": 19,
+        "whole_file": {
+          "nxp": [
+            19,
+            260
+          ],
+          "master": [
+            0,
+            221
+          ],
+          "upstream": [
+            0,
+            221
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/ip6_frag.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 36,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            207,
+            459
+          ],
+          "master": [
+            286,
+            459
+          ],
+          "upstream": [
+            218,
+            457
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 605,
+        "executable": 359,
+        "reached": 273,
+        "whole_file": {
+          "nxp": [
+            336,
+            482
+          ],
+          "master": [
+            169,
+            285
+          ],
+          "upstream": [
+            180,
+            285
+          ]
+        }
+      },
+      {
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "new_in_nxp": false,
+        "lines_changed": 779,
+        "executable": 248,
+        "reached": 225,
+        "whole_file": {
+          "nxp": [
+            1216,
+            1479
+          ],
+          "master": [
+            1080,
+            1366
+          ],
+          "upstream": [
+            1041,
+            1364
+          ]
+        }
+      },
+      {
+        "file": "src/core/netif.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 12,
+        "executable": 2,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            150,
+            769
+          ],
+          "master": [
+            109,
+            771
+          ],
+          "upstream": [
+            150,
+            766
+          ]
+        }
+      },
+      {
+        "file": "src/core/tcp.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 32,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            519,
+            1204
+          ],
+          "master": [
+            542,
+            1204
+          ],
+          "upstream": [
+            519,
+            1204
+          ]
+        }
+      },
+      {
+        "file": "src/core/timeouts.c",
+        "area": "core",
+        "new_in_nxp": false,
+        "lines_changed": 17,
+        "executable": 6,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            104,
+            157
+          ],
+          "master": [
+            107,
+            151
+          ],
+          "upstream": [
+            105,
+            149
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/apps/mdns_out.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 5,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            13,
+            13
+          ],
+          "master": [
+            13,
+            13
+          ],
+          "upstream": [
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/dhcp.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 8,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            3,
+            5
+          ],
+          "master": [
+            3,
+            5
+          ],
+          "upstream": [
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/dhcp6.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 56,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            2,
+            2
+          ],
+          "master": [
+            2,
+            2
+          ],
+          "upstream": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/ip4.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 3,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            1,
+            2
+          ],
+          "master": [
+            1,
+            2
+          ],
+          "upstream": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/ip4_addr.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 5,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            23,
+            29
+          ],
+          "master": [
+            23,
+            30
+          ],
+          "upstream": [
+            23,
+            29
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/ip6_addr.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 8,
+        "executable": 5,
+        "reached": 5,
+        "whole_file": {
+          "nxp": [
+            109,
+            114
+          ],
+          "master": [
+            109,
+            114
+          ],
+          "upstream": [
+            109,
+            114
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/mld6.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 26,
+        "executable": 1,
+        "reached": 1,
+        "whole_file": {
+          "nxp": [
+            2,
+            2
+          ],
+          "master": [
+            2,
+            2
+          ],
+          "upstream": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/nd6.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 10,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            2,
+            2
+          ],
+          "master": [
+            2,
+            2
+          ],
+          "upstream": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/netif.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 37,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            33,
+            41
+          ],
+          "master": [
+            32,
+            41
+          ],
+          "upstream": [
+            34,
+            41
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/opt.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 165,
+        "executable": 1,
+        "reached": 1,
+        "whole_file": {
+          "nxp": [
+            35,
+            39
+          ],
+          "master": [
+            35,
+            38
+          ],
+          "upstream": [
+            35,
+            38
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/priv/nd6_priv.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 11,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            2,
+            2
+          ],
+          "master": [
+            2,
+            2
+          ],
+          "upstream": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/priv/tcp_priv.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 5,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            124,
+            133
+          ],
+          "master": [
+            124,
+            133
+          ],
+          "upstream": [
+            124,
+            133
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/prot/dhcp6.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 117,
+        "executable": 4,
+        "reached": 2,
+        "whole_file": {
+          "nxp": [
+            14,
+            21
+          ],
+          "master": [
+            8,
+            9
+          ],
+          "upstream": [
+            8,
+            9
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/prot/mld6.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 48,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            1,
+            1
+          ],
+          "master": [
+            1,
+            1
+          ],
+          "upstream": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/tcp.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 8,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            27,
+            33
+          ],
+          "master": [
+            27,
+            33
+          ],
+          "upstream": [
+            27,
+            33
+          ]
+        }
+      },
+      {
+        "file": "src/include/lwip/timeouts.h",
+        "area": "include",
+        "new_in_nxp": false,
+        "lines_changed": 1,
+        "executable": 0,
+        "reached": 0,
+        "whole_file": {
+          "nxp": [
+            0,
+            1
+          ],
+          "master": [
+            0,
+            1
+          ],
+          "upstream": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "file": "src/netif/ethernet.c",
+        "area": "netif",
+        "new_in_nxp": false,
+        "lines_changed": 2,
+        "executable": 1,
+        "reached": 1,
+        "whole_file": {
+          "nxp": [
+            96,
+            124
+          ],
+          "master": [
+            96,
+            124
+          ],
+          "upstream": [
+            96,
+            124
+          ]
+        }
+      }
+    ],
+    "functions": [
+      {
+        "function": "mdns_stop_tc_question_timeouts",
+        "file": "src/apps/mdns/mdns.c",
+        "area": "apps/mdns",
+        "reached": false
+      },
+      {
+        "function": "mdns_resp_remove_netif",
+        "file": "src/apps/mdns/mdns.c",
+        "area": "apps/mdns",
+        "reached": false
+      },
+      {
+        "function": "mdns_stop_multicast_timeouts_ipv4",
+        "file": "src/apps/mdns/mdns_out.c",
+        "area": "apps/mdns",
+        "reached": false
+      },
+      {
+        "function": "mdns_stop_multicast_timeouts_ipv6",
+        "file": "src/apps/mdns/mdns_out.c",
+        "area": "apps/mdns",
+        "reached": false
+      },
+      {
+        "function": "mdns_stop_timeout",
+        "file": "src/apps/mdns/mdns_out.c",
+        "area": "apps/mdns",
+        "reached": false
+      },
+      {
+        "function": "dhcp_conflict_callback",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_select",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": true
+      },
+      {
+        "function": "dhcp_fine_tmr",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": true
+      },
+      {
+        "function": "dhcp_start",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_discover",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": true
+      },
+      {
+        "function": "dhcp_bind",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_renew",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_rebind",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_reboot",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp_release_and_stop",
+        "file": "src/core/ipv4/dhcp.c",
+        "area": "core/ipv4",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_set_struct",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_get_struct",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_free_struct",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_set_state",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_enable",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_disable",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_set_client_id_duid",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_register_pd_callback",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_get_delegated_prefix",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "is_prefix_advertised",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "set_prefix_not_delegated",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "is_addr_advertised",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "set_addr_not_advertised",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_create_msg",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_byte",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_option_unsigned",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_optionrequest_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_optionrequest",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_ia_na_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_ia_na",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_ia_pd_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_ia_pd",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_client_identifier_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_client_identifier",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_server_identifier_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_server_identifier",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_elapsed_size",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_option_elapsed",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_msg_finalize",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_send_stateful_msg",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_solicitation",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_request",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_renew",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_rebind",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_release",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_information_request",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_nd6_ra_trigger",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_find_option",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_parse_and_store_serverid",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_parse_and_check_serverid_different",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_parse_dns_servers",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "dhcp6_parse_ia_na",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_parse_ia_pd",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_recv",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_update_retrans_timeout",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_timeout",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_1s_tick",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "dhcp6_tmr",
+        "file": "src/core/ipv6/dhcp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "icmp6_input",
+        "file": "src/core/ipv6/icmp6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "ip6_addr_net_by_mask",
+        "file": "src/core/ipv6/ip6_addr.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "ip6_addr_prefix_eq",
+        "file": "src/core/ipv6/ip6_addr.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_get_data",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_get_or_alloc_data",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "mld6_stop",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "mld6_report_groups",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_lookfor_group",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_new_group",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "mld6_input",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_joingroup_netif",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_leavegroup_netif",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_set_change_report_tmr",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_set_max_response_delay",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_set_general_report_tmr",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_tmr",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_report_change",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_group_to_packet",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "mld6_send",
+        "file": "src/core/ipv6/mld6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_input",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_tmr",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_better_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_select_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_find_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_get_onlink_prefix",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_new_onlink_prefix",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_get_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_new_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_free_route",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_get_next_hop_entry",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": true
+      },
+      {
+        "function": "nd6_cleanup_netif",
+        "file": "src/core/ipv6/nd6.c",
+        "area": "core/ipv6",
+        "reached": false
+      },
+      {
+        "function": "netif_add",
+        "file": "src/core/netif.c",
+        "area": "core",
+        "reached": false
+      },
+      {
+        "function": "netif_create_ip6_linklocal_address",
+        "file": "src/core/netif.c",
+        "area": "core",
+        "reached": false
+      },
+      {
+        "function": "sys_timeouts_deinit",
+        "file": "src/core/timeouts.c",
+        "area": "core",
+        "reached": false
+      },
+      {
+        "function": "ethernet_output",
+        "file": "src/netif/ethernet.c",
+        "area": "netif",
+        "reached": true
+      }
+    ],
+    "areas": {
+      "apps/mdns": {
+        "files": 3,
+        "executable": 69,
+        "reached": 0
+      },
+      "core": {
+        "files": 6,
+        "executable": 8,
+        "reached": 0
+      },
+      "core/ipv4": {
+        "files": 5,
+        "executable": 16,
+        "reached": 9
+      },
+      "core/ipv6": {
+        "files": 7,
+        "executable": 1491,
+        "reached": 952
+      },
+      "include": {
+        "files": 16,
+        "executable": 11,
+        "reached": 9
+      },
+      "netif": {
+        "files": 1,
+        "executable": 1,
+        "reached": 1
+      }
+    },
+    "out_of_scope": [
+      "src/api/sockets.c",
+      "src/apps/altcp_tls/altcp_tls_mbedtls.c",
+      "src/apps/altcp_tls/altcp_tls_mbedtls_mem.c",
+      "src/apps/altcp_tls/altcp_tls_mbedtls_structs.h",
+      "src/apps/httpsrv/httpsrv.c",
+      "src/apps/httpsrv/httpsrv.h",
+      "src/apps/httpsrv/httpsrv_base64.c",
+      "src/apps/httpsrv/httpsrv_base64.h",
+      "src/apps/httpsrv/httpsrv_config.h",
+      "src/apps/httpsrv/httpsrv_fs.c",
+      "src/apps/httpsrv/httpsrv_fs.h",
+      "src/apps/httpsrv/httpsrv_port.h",
+      "src/apps/httpsrv/httpsrv_prv.h",
+      "src/apps/httpsrv/httpsrv_script.c",
+      "src/apps/httpsrv/httpsrv_script.h",
+      "src/apps/httpsrv/httpsrv_sha1.c",
+      "src/apps/httpsrv/httpsrv_sha1.h",
+      "src/apps/httpsrv/httpsrv_supp.c",
+      "src/apps/httpsrv/httpsrv_supp.h",
+      "src/apps/httpsrv/httpsrv_task.c",
+      "src/apps/httpsrv/httpsrv_tls.c",
+      "src/apps/httpsrv/httpsrv_tls.h",
+      "src/apps/httpsrv/httpsrv_utf8.c",
+      "src/apps/httpsrv/httpsrv_utf8.h",
+      "src/apps/httpsrv/httpsrv_ws.c",
+      "src/apps/httpsrv/httpsrv_ws.h",
+      "src/apps/httpsrv/httpsrv_ws_api.c",
+      "src/apps/httpsrv/httpsrv_ws_prv.h",
+      "src/apps/httpsrv/mkfs/mkfs.pl",
+      "src/apps/lwiperf/lwiperf.c",
+      "src/include/lwip/apps/httpd_opts.h",
+      "src/include/lwip/apps/lwiperf.h",
+      "src/include/lwip/prot/icmp6.h",
+      "src/include/lwip/sockets.h",
+      "src/netif/lowpan6.c",
+      "src/netif/lowpan6_common.c",
+      "src/netif/slipif.c"
+    ],
+    "totals": {
+      "executable": 1596,
+      "reached": 971,
+      "functions": 98,
+      "functions_reached": 63
+    }
+  }
+}

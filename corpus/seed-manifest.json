@@ -1,0 +1,748 @@
+{
+  "generator": "tools/gen_seeds.py",
+  "format": "docs/harness.md",
+  "flavors": [
+    "upstream",
+    "master",
+    "nxp"
+  ],
+  "seeds": [
+    {
+      "file": "arp-request.bin",
+      "seed": "arp-request",
+      "description": "ARP request for the harness address from an unknown host.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 48,
+      "sha256": "59b42ae329029e8b32d94b89a90c76d44e7293c823a7816e4be79f5de4055de8",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 42,
+          "layers": [
+            "Ether",
+            "ARP"
+          ],
+          "summary": "Ether / ARP who has 172.30.115.84 says 172.30.115.50"
+        }
+      ]
+    },
+    {
+      "file": "icmp-echo.bin",
+      "seed": "icmp-echo",
+      "description": "ICMP echo request from the peer, answered with an echo reply.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 70,
+      "sha256": "ea3fc1677d74e45537bdb1b14ffca000123673c724f70c56f2a681e53b8edda7",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 64,
+          "layers": [
+            "Ether",
+            "IP",
+            "ICMP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / ICMP 172.30.115.37 > 172.30.115.84 echo-request 0 / Raw"
+        }
+      ]
+    },
+    {
+      "file": "tcp-server-session.bin",
+      "seed": "tcp-server-session",
+      "description": "Full TCP session with the server on port 80: handshake, a request with an application reply, and a close started by the peer.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 378,
+      "sha256": "d62a8c978c72f46185ecfd990d155fb1c0456a65ef1f52a23ca8902de3b7b9d3",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 74,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:40000 > 172.30.115.84:http S"
+        },
+        {
+          "offset": 80,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 106,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:40000 > 172.30.115.84:http PA / Raw",
+          "reply": {
+            "offset": 192,
+            "length": 40
+          }
+        },
+        {
+          "offset": 234,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 66,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:40000 > 172.30.115.84:http FA"
+        },
+        {
+          "offset": 306,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 66,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:40000 > 172.30.115.84:http A"
+        }
+      ]
+    },
+    {
+      "file": "tcp-client-session.bin",
+      "seed": "tcp-client-session",
+      "description": "Answer the SYN that the harness TCP client sent during the boot, then exchange data both ways and close.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 272,
+      "sha256": "e770073254a01619b3fdb4662bde0e2e65da1b7af86f8cb0a55f56b5e0a3c6b9",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 74,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:http > 172.30.115.84:62636 SA",
+          "reply": {
+            "offset": 80,
+            "length": 23
+          }
+        },
+        {
+          "offset": 105,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 87,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:http > 172.30.115.84:62636 PA / Raw",
+          "reply": {
+            "offset": 198,
+            "length": 0
+          }
+        },
+        {
+          "offset": 200,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 66,
+          "layers": [
+            "Ether",
+            "IP",
+            "TCP"
+          ],
+          "summary": "Ether / IP / TCP 172.30.115.37:http > 172.30.115.84:62636 FA"
+        }
+      ]
+    },
+    {
+      "file": "udp-server.bin",
+      "seed": "udp-server",
+      "description": "Datagram to the UDP server on port 161, answered by the application.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 82,
+      "sha256": "04937a4894625c66e49f2f63366e2adf0045c98b02c6df7e777e50bc1d86ffe1",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 60,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / UDP 172.30.115.37:50161 > 172.30.115.84:snmp / Raw",
+          "reply": {
+            "offset": 66,
+            "length": 14
+          }
+        }
+      ]
+    },
+    {
+      "file": "udp-client.bin",
+      "seed": "udp-client",
+      "description": "Answer to the datagram that the harness UDP client sent during the boot, answered again by the application.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 75,
+      "sha256": "d00befa75cc87b07266824f23b8bca248e83323ff9be3d3c34ce85c30cf4b3a0",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 52,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / UDP 172.30.115.37:snmp > 172.30.115.84:63035 / Raw",
+          "reply": {
+            "offset": 58,
+            "length": 15
+          }
+        }
+      ]
+    },
+    {
+      "file": "dns-answers.upstream-master.bin",
+      "seed": "dns-answers",
+      "description": "ARP reply from the gateway, which releases the two DNS queries that wait in the ARP queue, then an answer to each query.",
+      "flavors": [
+        "upstream",
+        "master"
+      ],
+      "size": 294,
+      "sha256": "b53b27dcdcd402f840de6037422942bb42b3262ab170634ec82772efc0ea02e8",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 42,
+          "layers": [
+            "Ether",
+            "ARP"
+          ],
+          "summary": "Ether / ARP is at 28:00:00:00:00:01 says 172.30.115.1"
+        },
+        {
+          "offset": 48,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 110,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "DNS"
+          ],
+          "summary": "Ether / IP / UDP / DNS Ans 192.0.2.80"
+        },
+        {
+          "offset": 164,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 124,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "DNS"
+          ],
+          "summary": "Ether / IP / UDP / DNS Ans 2001:db8::80"
+        }
+      ]
+    },
+    {
+      "file": "dns-answers.nxp.bin",
+      "seed": "dns-answers",
+      "description": "ARP reply from the gateway, which releases the two DNS queries that wait in the ARP queue, then an answer to each query.",
+      "flavors": [
+        "nxp"
+      ],
+      "size": 294,
+      "sha256": "6770a315aca4db81f5972198c1b06ed7125622beb6d6f242d1d8932cfd349978",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 42,
+          "layers": [
+            "Ether",
+            "ARP"
+          ],
+          "summary": "Ether / ARP is at 28:00:00:00:00:01 says 172.30.115.1"
+        },
+        {
+          "offset": 48,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 110,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "DNS"
+          ],
+          "summary": "Ether / IP / UDP / DNS Ans 192.0.2.80"
+        },
+        {
+          "offset": 164,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 124,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "DNS"
+          ],
+          "summary": "Ether / IP / UDP / DNS Ans 2001:db8::80"
+        }
+      ]
+    },
+    {
+      "file": "icmp6-echo.bin",
+      "seed": "icmp6-echo",
+      "description": "ICMPv6 echo request to the link-local address. lwIP does not know the peer's MAC yet, so it asks with a Neighbor Solicitation, which the peer answers. Then the queued echo reply goes out.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 183,
+      "sha256": "29212921381388e42b7cec3c1c12f03724ec84d0b7dfb3f19917d4034dbf40a5",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 85,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "ICMPv6EchoRequest"
+          ],
+          "summary": "Ether / IPv6 / ICMPv6 Echo Request (id: 0x4c57 seq: 0x1)"
+        },
+        {
+          "offset": 91,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 86,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "ICMPv6ND_NA",
+            "ICMPv6NDOptDstLLAddr"
+          ],
+          "summary": "Ether / IPv6 / ICMPv6ND_NA / ICMPv6 Neighbor Discovery Option - Destination Link-Layer Address 28:00:00:22:2b:38"
+        }
+      ]
+    },
+    {
+      "file": "icmp-frag.bin",
+      "seed": "icmp-frag",
+      "description": "A large ICMP echo request split into two IPv4 fragments. lwIP must reassemble them (ip4_reass) before it can answer.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 288,
+      "sha256": "505b85452e97c77e2a7ae780a66c293dd87f685dc1900efe7626137b5ad5c2a9",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 154,
+          "layers": [
+            "Ether",
+            "IP",
+            "ICMP",
+            "Raw"
+          ],
+          "summary": "Ether / IP / ICMP 172.30.115.37 > 172.30.115.84 echo-request 0 / Raw"
+        },
+        {
+          "offset": 160,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 122,
+          "layers": [
+            "Ether",
+            "IP",
+            "Raw"
+          ],
+          "summary": "Ether / 172.30.115.37 > 172.30.115.84 icmp frag:15 / Raw"
+        }
+      ]
+    },
+    {
+      "file": "icmp6-frag.bin",
+      "seed": "icmp6-frag",
+      "description": "A large ICMPv6 echo request split into two IPv6 fragments. lwIP must reassemble them (ip6_reass), then it solicits the peer and answers.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 436,
+      "sha256": "0bf3e27e1e119632e37a15a57cfda2f0575d48d57b67a4ea7a7d1aae40e9bb01",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 174,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "IPv6ExtHdrFragment",
+            "ICMPv6EchoRequest"
+          ],
+          "summary": "Ether / IPv6 / IPv6ExtHdrFragment / ICMPv6 Echo Request (id: 0x4c57 seq: 0x8)"
+        },
+        {
+          "offset": 180,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 158,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "IPv6ExtHdrFragment",
+            "Raw"
+          ],
+          "summary": "Ether / fe80::2a00:ff:fe22:2b38 > fe80::223:c1ff:fede:d00d (44) / IPv6ExtHdrFragment / Raw"
+        },
+        {
+          "offset": 344,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 86,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "ICMPv6ND_NA",
+            "ICMPv6NDOptDstLLAddr"
+          ],
+          "summary": "Ether / IPv6 / ICMPv6ND_NA / ICMPv6 Neighbor Discovery Option - Destination Link-Layer Address 28:00:00:22:2b:38"
+        }
+      ]
+    },
+    {
+      "file": "igmp-query.bin",
+      "seed": "igmp-query",
+      "description": "An IGMPv2 general membership query from the router. lwIP has joined the mDNS group during boot, so igmp_input parses the query and schedules a report.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 52,
+      "sha256": "463389bd22dc31b15aa84eb91a7a85b0d386c0420ce5a45ec3a9c5e7a395de6d",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 46,
+          "layers": [
+            "Ether",
+            "IP",
+            "IGMP_MQ"
+          ],
+          "summary": "Ether / IP / IGMP: 172.30.115.1 > 224.0.0.1 Group Membership Query 0.0.0.0"
+        }
+      ]
+    },
+    {
+      "file": "mld-query.bin",
+      "seed": "mld-query",
+      "description": "An MLDv1 general query from the router, with the router alert hop by hop option and hop limit 1, which mld6_input requires.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 92,
+      "sha256": "286731d3dc20db6410994fb22cce66583abe3bd7d69522932fae32fe803f60e4",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 86,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "IPv6ExtHdrHopByHop",
+            "ICMPv6MLQuery"
+          ],
+          "summary": "Ether / fe80::2a00:ff:fe22:2b38 > ff02::1 (0) / IPv6ExtHdrHopByHop / ICMPv6MLQuery"
+        }
+      ]
+    },
+    {
+      "file": "mdns-query.bin",
+      "seed": "mdns-query",
+      "description": "A unicast-response mDNS query for the responder's own name, which makes the responder (mdns_recv) send an answer.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 80,
+      "sha256": "024ac649c2d387b889466cd76a52d1a83e002b8e34e4267ef37d591e58149540",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 74,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "DNS"
+          ],
+          "summary": "Ether / IP / UDP / mDNS Qry b'lwipfuzz.local.'"
+        }
+      ]
+    },
+    {
+      "file": "dhcpv4-lease.bin",
+      "seed": "dhcpv4-lease",
+      "description": "A DHCPv4 lease on interface \"dh\". The boot started the client, so a DHCPDISCOVER is already out. Offer a lease, then acknowledge the request the client makes. Exercises dhcp_recv.",
+      "flavors": [
+        "upstream",
+        "master",
+        "nxp"
+      ],
+      "size": 632,
+      "sha256": "43c684647a6f2444c4bf063730d12c14e4b3667c5283d48b0c28a995ff4cde89",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 1,
+          "length": 310,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "BOOTP",
+            "DHCP"
+          ],
+          "summary": "Ether / IP / UDP / BOOTP / DHCP Offer"
+        },
+        {
+          "offset": 316,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 1,
+          "length": 310,
+          "layers": [
+            "Ether",
+            "IP",
+            "UDP",
+            "BOOTP",
+            "DHCP"
+          ],
+          "summary": "Ether / IP / UDP / BOOTP / DHCP Ack"
+        }
+      ]
+    },
+    {
+      "file": "router-advert-dhcpv6.upstream-master.bin",
+      "seed": "router-advert-dhcpv6",
+      "description": "A Router Advertisement with a prefix, MTU and source link-layer address, and the managed and other-config flags set, which drives nd6's RA parser and starts DHCPv6. After a short delay the client sends its DHCPv6 message, which is answered, so dhcp6_recv parses the reply.",
+      "flavors": [
+        "upstream",
+        "master"
+      ],
+      "size": 292,
+      "sha256": "2fd476a10ca2e05660de0c868b3bac46b9744d5720f18a100d1b082b43f97213",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 118,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "ICMPv6ND_RA",
+            "ICMPv6NDOptSrcLLAddr",
+            "ICMPv6NDOptMTU",
+            "ICMPv6NDOptPrefixInfo"
+          ],
+          "summary": "Ether / IPv6 / ICMPv6ND_RA / ICMPv6NDOptSrcLLAddr / ICMPv6NDOptMTU / ICMPv6 Neighbor Discovery Option - Prefix Information 2001:db8:1::/64 On-link 1 Autonomous Address 1 Router Address 0"
+        },
+        {
+          "offset": 124,
+          "delay_ms": 2000,
+          "chunk": 0,
+          "netif": 0,
+          "length": 42,
+          "layers": [
+            "Ether",
+            "ARP"
+          ],
+          "summary": "Ether / ARP who has 172.30.115.84 says 172.30.115.50"
+        },
+        {
+          "offset": 172,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 114,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "UDP",
+            "DHCP6_Reply",
+            "DHCP6OptClientId",
+            "DHCP6OptServerId",
+            "DHCP6OptDNSServers"
+          ],
+          "summary": "Ether / IPv6 / UDP fe80::2a00:ff:fe22:2b38:dhcpv6_server > fe80::223:c1ff:fede:d00d:dhcpv6_client / DHCP6_Reply / DHCP6OptClientId / DHCP6OptServerId / DHCP6OptDNSServers"
+        }
+      ]
+    },
+    {
+      "file": "router-advert-dhcpv6.nxp.bin",
+      "seed": "router-advert-dhcpv6",
+      "description": "A Router Advertisement with a prefix, MTU and source link-layer address, and the managed and other-config flags set, which drives nd6's RA parser and starts DHCPv6. After a short delay the client sends its DHCPv6 message, which is answered, so dhcp6_recv parses the reply.",
+      "flavors": [
+        "nxp"
+      ],
+      "size": 336,
+      "sha256": "2bd0ae98c38130d69c55b8c13b02c6fc7158f216831622307ffedf308822cdee",
+      "records": [
+        {
+          "offset": 0,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 118,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "ICMPv6ND_RA",
+            "ICMPv6NDOptSrcLLAddr",
+            "ICMPv6NDOptMTU",
+            "ICMPv6NDOptPrefixInfo"
+          ],
+          "summary": "Ether / IPv6 / ICMPv6ND_RA / ICMPv6NDOptSrcLLAddr / ICMPv6NDOptMTU / ICMPv6 Neighbor Discovery Option - Prefix Information 2001:db8:1::/64 On-link 1 Autonomous Address 1 Router Address 0"
+        },
+        {
+          "offset": 124,
+          "delay_ms": 2000,
+          "chunk": 0,
+          "netif": 0,
+          "length": 42,
+          "layers": [
+            "Ether",
+            "ARP"
+          ],
+          "summary": "Ether / ARP who has 172.30.115.84 says 172.30.115.50"
+        },
+        {
+          "offset": 172,
+          "delay_ms": 0,
+          "chunk": 0,
+          "netif": 0,
+          "length": 158,
+          "layers": [
+            "Ether",
+            "IPv6",
+            "UDP",
+            "DHCP6_Advertise",
+            "DHCP6OptClientId",
+            "DHCP6OptServerId",
+            "DHCP6OptIA_NA",
+            "DHCP6OptDNSServers"
+          ],
+          "summary": "Ether / IPv6 / UDP fe80::2a00:ff:fe22:2b38:dhcpv6_server > fe80::223:c1ff:fede:d00d:dhcpv6_client / DHCP6_Advertise / DHCP6OptClientId / DHCP6OptServerId / DHCP6OptIA_NA / DHCP6OptDNSServers"
+        }
+      ]
+    }
+  ]
+}

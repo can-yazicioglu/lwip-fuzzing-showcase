@@ -1,0 +1,58 @@
+name: CI
+
+# Build, lint and self-test on every push and pull request.
+#
+# No step ever prints raw fuzzer output or crash details to the log. A run
+# that fuzzes real lwIP redirects the fuzzer output to a file inside the
+# container and prints only tools/fuzzlog.py public, which carries no crash,
+# timeout or exit-status information, because Actions logs of a public
+# repository are public. The development repository also runs a weekly
+# bounded fuzz of every tree, which this public copy leaves out.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the linters
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck cppcheck
+          pipx install ruff==0.16.9
+      - name: shellcheck
+        run: |
+          shellcheck -x scripts/*.sh scripts/lib/common.sh scripts/hooks/pre-commit scripts/hooks/commit-msg \
+            oss-fuzz/build.sh .clusterfuzzlite/build.sh
+      - name: ruff
+        run: ruff check tools
+      - name: cppcheck (own C code only, src and tests)
+        run: cppcheck --quiet --error-exitcode=1 --enable=warning,style,performance,portability --inline-suppr src tests
+
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image from scratch
+        run: docker build --no-cache -f oss-fuzz/Dockerfile -t lwip-fuzz .
+      - name: Self-test (proves the pipeline finds an injected bug, synthetic target)
+        run: docker run --rm lwip-fuzz scripts/selftest.sh --time 25
+      - name: Short smoke fuzz on master (output filtered, no crash data in the log)
+        run: |
+          docker run --rm lwip-fuzz bash -lc '
+            scripts/fuzz.sh --seeds-only --time 30 --jobs 2 --name ci --foreground master >/tmp/fz.log 2>&1
+            rc=$?
+            echo "=== public summary (no crash information) ==="
+            python3 tools/fuzzlog.py public out/fuzz/ci/master/stats.json
+            exit $rc'

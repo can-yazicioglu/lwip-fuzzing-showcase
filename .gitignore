@@ -1,0 +1,30 @@
+# Private agent working files and session notes (never pushed).
+.agent/
+CLAUDE.md
+
+# Pinned third-party sources are fetched by scripts/fetch_third_party.sh.
+third_party/lwip-upstream/
+third_party/lwip-master/
+third_party/lwip-nxp/
+
+# Build output, fuzzing work directories and reports.
+build/
+out/
+corpus/work/
+corpus/trials/
+logs/
+*.profraw
+*.profdata
+
+# Raw crash blobs from libFuzzer. Triaged findings go to .agent/private-findings/.
+crash-*
+leak-*
+timeout-*
+oom-*
+slow-unit-*
+
+# Python caches and the linter's cache.
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/

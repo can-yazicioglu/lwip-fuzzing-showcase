@@ -1,0 +1,362 @@
+{
+  "tree": "master",
+  "source_commit": "9b9b7ac",
+  "baseline": {
+    "name": "phase5",
+    "fuzzers": [
+      "fuzz_lwip"
+    ],
+    "trials": [
+      {
+        "trial": "phase5-t1",
+        "inputs": 2100,
+        "lines_total": 9467,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9467,
+          "src/core/ipv4/igmp.c": 85
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 85,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-t2",
+        "inputs": 2271,
+        "lines_total": 9504,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9504,
+          "src/core/ipv4/igmp.c": 85
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 85,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-t3",
+        "inputs": 2183,
+        "lines_total": 9429,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9429,
+          "src/core/ipv4/igmp.c": 85
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 85,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-t4",
+        "inputs": 2313,
+        "lines_total": 9826,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9826,
+          "src/core/ipv4/igmp.c": 90
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 90,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-t5",
+        "inputs": 2253,
+        "lines_total": 9671,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9671,
+          "src/core/ipv4/igmp.c": 85
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 85,
+            "of": 374
+          }
+        }
+      }
+    ],
+    "fairness": {
+      "runs_with_statistics": 5,
+      "budget_seconds": [
+        480
+      ],
+      "jobs": [
+        6
+      ],
+      "seed_corpus": [
+        {
+          "seed": 17
+        }
+      ],
+      "equal_budgets": true,
+      "same_seed_corpus": true,
+      "distinct_libfuzzer_seeds": true,
+      "no_early_stop": true,
+      "longest_heartbeat_gap_seconds": 61,
+      "no_pause": true,
+      "fuzzers": [
+        "fuzz_lwip"
+      ],
+      "same_fuzzer": true,
+      "total_executions": {
+        "trials": 5,
+        "values": [
+          22976631,
+          26612634,
+          26287575,
+          26116189,
+          26126370
+        ],
+        "min": 22976631,
+        "max": 26612634,
+        "median": 26126370,
+        "mean": 25623879.8,
+        "stdev": 1493395.2
+      },
+      "fair": true
+    }
+  },
+  "treatment": {
+    "name": "phase5-igmp",
+    "fuzzers": [
+      "fuzz_lwip_igmp"
+    ],
+    "trials": [
+      {
+        "trial": "phase5-igmp-t1",
+        "inputs": 2152,
+        "lines_total": 9491,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9491,
+          "src/core/ipv4/igmp.c": 170
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 170,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-igmp-t2",
+        "inputs": 2285,
+        "lines_total": 9592,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9592,
+          "src/core/ipv4/igmp.c": 174
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 174,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-igmp-t3",
+        "inputs": 2249,
+        "lines_total": 9695,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9695,
+          "src/core/ipv4/igmp.c": 154
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 154,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-igmp-t4",
+        "inputs": 2156,
+        "lines_total": 9742,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9742,
+          "src/core/ipv4/igmp.c": 166
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 166,
+            "of": 374
+          }
+        }
+      },
+      {
+        "trial": "phase5-igmp-t5",
+        "inputs": 2270,
+        "lines_total": 9640,
+        "lines_total_of": 16740,
+        "agree": true,
+        "report": {
+          "lines_total": 9640,
+          "src/core/ipv4/igmp.c": 108
+        },
+        "focus": {
+          "src/core/ipv4/igmp.c": {
+            "lines": 108,
+            "of": 374
+          }
+        }
+      }
+    ],
+    "fairness": {
+      "runs_with_statistics": 5,
+      "budget_seconds": [
+        480
+      ],
+      "jobs": [
+        6
+      ],
+      "seed_corpus": [
+        {
+          "seed": 17
+        }
+      ],
+      "equal_budgets": true,
+      "same_seed_corpus": true,
+      "distinct_libfuzzer_seeds": true,
+      "no_early_stop": true,
+      "longest_heartbeat_gap_seconds": 61,
+      "no_pause": true,
+      "fuzzers": [
+        "fuzz_lwip_igmp"
+      ],
+      "same_fuzzer": true,
+      "total_executions": {
+        "trials": 5,
+        "values": [
+          24560540,
+          25062071,
+          26437284,
+          24692896,
+          27676269
+        ],
+        "min": 24560540,
+        "max": 27676269,
+        "median": 25062071,
+        "mean": 25685812.0,
+        "stdev": 1338637.5
+      },
+      "fair": true
+    }
+  },
+  "checks": {
+    "baseline_fair": true,
+    "treatment_fair": true,
+    "same_budget_and_jobs": true,
+    "same_seed_corpus": true,
+    "different_fuzzers": true,
+    "enough_trials": true,
+    "computed_twice": true,
+    "comparable": true
+  },
+  "metrics": {
+    "lines_total": {
+      "baseline": {
+        "trials": 5,
+        "values": [
+          9467,
+          9504,
+          9429,
+          9826,
+          9671
+        ],
+        "min": 9429,
+        "max": 9826,
+        "median": 9504,
+        "mean": 9579.4,
+        "stdev": 165.9
+      },
+      "treatment": {
+        "trials": 5,
+        "values": [
+          9491,
+          9592,
+          9695,
+          9742,
+          9640
+        ],
+        "min": 9491,
+        "max": 9742,
+        "median": 9640,
+        "mean": 9632.0,
+        "stdev": 97.0
+      },
+      "median_difference": 136,
+      "mann_whitney": {
+        "u_treatment": 16.0,
+        "p_two_sided": 0.5476,
+        "splits": 252
+      },
+      "a12": 0.64,
+      "verdict": "no significant difference"
+    },
+    "src/core/ipv4/igmp.c": {
+      "baseline": {
+        "trials": 5,
+        "values": [
+          85,
+          85,
+          85,
+          90,
+          85
+        ],
+        "min": 85,
+        "max": 90,
+        "median": 85,
+        "mean": 86.0,
+        "stdev": 2.2
+      },
+      "treatment": {
+        "trials": 5,
+        "values": [
+          170,
+          174,
+          154,
+          166,
+          108
+        ],
+        "min": 108,
+        "max": 174,
+        "median": 166,
+        "mean": 154.4,
+        "stdev": 27.0
+      },
+      "median_difference": 81,
+      "mann_whitney": {
+        "u_treatment": 25.0,
+        "p_two_sided": 0.0079,
+        "splits": 252
+      },
+      "a12": 1.0,
+      "verdict": "improvement"
+    }
+  }
+}

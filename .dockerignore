@@ -1,0 +1,16 @@
+# Keep the Docker build context small and private.
+#
+# .agent holds private, unfixed-bug findings and must never enter an image.
+# third_party is fetched fresh during the build. build/ and out/ are local
+# build and run artifacts. corpus/min is not used by the seeds-only trials
+# the image runs.
+.git
+.agent
+build
+out
+.venv
+third_party/*
+!third_party/versions.env
+corpus/min
+*.bundle
+*.tgz

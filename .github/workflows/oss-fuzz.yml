@@ -1,0 +1,84 @@
+name: OSS-Fuzz build
+
+# Builds the fuzzers the way OSS-Fuzz and ClusterFuzzLite build them: in
+# OSS-Fuzz's own builder image, through .clusterfuzzlite/Dockerfile, once
+# with each sanitizer that .clusterfuzzlite/project.yaml lists and once for
+# OSS-Fuzz's coverage reports. OSS-Fuzz's own build checks (test_all.py from
+# its runner image) then check every sanitizer build: coverage
+# instrumentation, the sanitizer's calls in each binary, and a start of each
+# fuzzer for a few runs from an empty input. Nothing here fuzzes.
+#
+# A failing check prints the fuzzer's output. That output goes to a file,
+# and the log shows only which fuzzers were checked and the verdict, so that
+# no crash detail can reach the log, which becomes public with the
+# repository.
+#
+# The containers start privileged, as OSS-Fuzz's own helper starts them,
+# because OSS-Fuzz's compile and run steps set the kernel's vm.mmap_rnd_bits
+# with sysctl. That changes a setting of the host until it reboots, which
+# does no harm on a throwaway runner.
+#
+# scripts/gate.sh reads the paths below to decide whether the newest run
+# still describes the current tree, so list every file the build reads.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.clusterfuzzlite/**'
+      - '.dockerignore'
+      - '.github/workflows/oss-fuzz.yml'
+      - 'CMakeLists.txt'
+      - 'corpus/lwip.dict'
+      - 'corpus/seed/**'
+      - 'oss-fuzz/build.sh'
+      - 'scripts/fetch_third_party.sh'
+      - 'src/**'
+      - 'third_party/versions.env'
+  schedule:
+    - cron: '41 5 * * 1'   # Mondays 05:41 UTC, so each new builder image is tried
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oss-fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address, undefined, memory, coverage]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the project image on OSS-Fuzz's builder image
+        run: |
+          docker pull -q gcr.io/oss-fuzz-base/base-builder
+          docker image inspect --format 'builder image: {{index .RepoDigests 0}}' gcr.io/oss-fuzz-base/base-builder
+          docker build -f .clusterfuzzlite/Dockerfile -t lwip-fuzz-cfl .
+      - name: Compile with SANITIZER=${{ matrix.sanitizer }}
+        run: |
+          mkdir -p out
+          docker run --rm --privileged -e FUZZING_ENGINE=libfuzzer -e SANITIZER=${{ matrix.sanitizer }} \
+            -e ARCHITECTURE=x86_64 -e FUZZING_LANGUAGE=c -v "$PWD/out:/out" lwip-fuzz-cfl compile
+          echo "fuzzers in /out: $(find out -maxdepth 1 -type f -name 'fuzz_lwip_*' ! -name '*.*' -printf '%f\n' | sort | paste -sd ' ')"
+      - name: OSS-Fuzz's build checks (verdict only, no fuzzer output)
+        if: matrix.sanitizer != 'coverage'
+        run: |
+          docker pull -q gcr.io/oss-fuzz-base/base-runner
+          docker image inspect --format 'runner image: {{index .RepoDigests 0}}' gcr.io/oss-fuzz-base/base-runner
+          rc=0
+          docker run --rm --privileged -e FUZZING_ENGINE=libfuzzer -e SANITIZER=${{ matrix.sanitizer }} \
+            -e ARCHITECTURE=x86_64 -e FUZZING_LANGUAGE=c -e ALLOWED_BROKEN_TARGETS_PERCENTAGE=0 \
+            -v "$PWD/out:/out" gcr.io/oss-fuzz-base/base-runner test_all.py >check.log 2>&1 || rc=$?
+          grep -oE '^INFO: performing bad build checks for .*' check.log | sed 's|for .*/|for |' | sort
+          if [ "$rc" -eq 0 ]; then
+            echo "every fuzzer passed OSS-Fuzz's build checks"
+          else
+            echo "OSS-Fuzz's build checks failed, rerun them on a private machine to see why"
+          fi
+          exit "$rc"

@@ -1,0 +1,28 @@
+name: Links
+
+# Checks that every link in every Markdown file resolves, from a GitHub
+# runner, which can reach every host. Some build machines sit behind a proxy
+# that cannot reach most hosts outside GitHub, so Gate 6 looks up the links
+# such a machine cannot reach in this workflow's newest successful run on
+# main (tools/check_links.py --ci-workflow links.yml).
+
+on:
+  push:
+    paths:
+      - '**.md'
+      - 'tools/check_links.py'
+      - '.github/workflows/links.yml'
+  schedule:
+    - cron: '41 5 * * 1'   # Mondays 05:41 UTC, because links can break on their own
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every link in every Markdown file
+        run: git ls-files -z '*.md' | xargs -0 python3 tools/check_links.py

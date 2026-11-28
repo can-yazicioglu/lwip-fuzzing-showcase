@@ -1,0 +1,12 @@
+# ClusterFuzzLite reads only the language. To propose the project to
+# OSS-Fuzz, copy this file to projects/<name>/project.yaml there and add
+# homepage, main_repo and primary_contact. .github/workflows/oss-fuzz.yml
+# builds the fuzzers with the engine and each sanitizer listed here on
+# OSS-Fuzz's builder image and runs OSS-Fuzz's build checks on them.
+language: c
+fuzzing_engines:
+  - libfuzzer
+sanitizers:
+  - address
+  - undefined
+  - memory

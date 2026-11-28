@@ -1,0 +1,16 @@
+# UndefinedBehaviorSanitizer ignorelist for the sanitizer builds.
+#
+# This public copy turns off two UBSan checks for the lwIP sources only.
+# The harness's own code keeps every check, and AddressSanitizer still
+# reports any real load or store through a bad pointer anywhere.
+#
+# The development repository narrows each entry to a single lwIP function.
+# Those narrow entries are withheld here while the project's findings are
+# under coordinated disclosure, and they will be published with the
+# findings. Until then the lists below are broader than they need to be.
+
+[shift-base]
+src:*/third_party/lwip-*
+
+[null]
+src:*/third_party/lwip-*

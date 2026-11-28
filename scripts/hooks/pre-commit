@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Fast checks on the staged files. Any failure blocks the commit.
+set -uo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+# shellcheck source=SCRIPTDIR/../lib/common.sh
+source "$ROOT/scripts/lib/common.sh"
+
+fail=0
+mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR)
+
+for f in "${staged[@]}"; do
+  [[ -f "$ROOT/$f" ]] || continue
+  case "$f" in
+    *.md)
+      if ! style_check "$ROOT/$f"; then
+        echo "pre-commit: dash or semicolon in prose: $f"
+        fail=1
+      fi
+      ;;
+    *.sh | scripts/hooks/*)
+      shellcheck -x "$ROOT/$f" || fail=1
+      ;;
+    src/*.c | src/*.h | tests/*.c | tests/*.h)
+      cppcheck --quiet --error-exitcode=1 --enable=warning,style,performance,portability \
+        --inline-suppr --suppress=missingIncludeSystem "$ROOT/$f" || fail=1
+      ;;
+    *.py)
+      ruff check --quiet "$ROOT/$f" || fail=1
+      ;;
+  esac
+  # No en dash or em dash in any source or config file (comments included).
+  case "$f" in
+    *.c | *.h | *.py | *.sh | *.cmake | CMakeLists.txt | */CMakeLists.txt | *.env | *.txt | *.dict)
+      if ! dash_check "$ROOT/$f"; then
+        echo "pre-commit: en dash or em dash in: $f"
+        fail=1
+      fi
+      ;;
+  esac
+  # No file over 5 MB.
+  if [[ "$(stat -c %s "$ROOT/$f")" -gt 5242880 ]]; then
+    echo "pre-commit: file over 5 MB: $f"
+    fail=1
+  fi
+done
+
+# Secrets scan over the staged diff: private keys and common token formats.
+if git diff --cached -U0 | grep -nE -e \
+  '-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32,}'; then
+  echo "pre-commit: possible secret in staged changes"
+  fail=1
+fi
+
+exit "$fail"

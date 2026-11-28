@@ -1,0 +1,260 @@
+{
+  "name": "phase5",
+  "commit": "d651337",
+  "trial_count": 5,
+  "trees": {
+    "upstream": {
+      "edges": {
+        "trials": 5,
+        "values": [
+          2951,
+          2974,
+          2985,
+          3004,
+          2947
+        ],
+        "min": 2947,
+        "max": 3004,
+        "median": 2974,
+        "mean": 2972.2,
+        "stdev": 23.8
+      },
+      "edge_count_features": {
+        "trials": 5,
+        "values": [
+          10678,
+          10686,
+          10574,
+          10828,
+          10525
+        ],
+        "min": 10525,
+        "max": 10828,
+        "median": 10678,
+        "mean": 10658.2,
+        "stdev": 117.1
+      },
+      "one_compiler": true,
+      "one_binary": true,
+      "compiler": [
+        "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      ],
+      "fairness": {
+        "runs_with_statistics": 5,
+        "budget_seconds": [
+          480
+        ],
+        "jobs": [
+          6
+        ],
+        "seed_corpus": [
+          {
+            "seed": 17
+          }
+        ],
+        "equal_budgets": true,
+        "same_seed_corpus": true,
+        "distinct_libfuzzer_seeds": true,
+        "no_early_stop": true,
+        "longest_heartbeat_gap_seconds": 61,
+        "no_pause": true,
+        "fuzzers": [
+          "fuzz_lwip"
+        ],
+        "same_fuzzer": true,
+        "total_executions": {
+          "trials": 5,
+          "values": [
+            20446689,
+            17532424,
+            19445654,
+            19306102,
+            23033559
+          ],
+          "min": 17532424,
+          "max": 23033559,
+          "median": 19445654,
+          "mean": 19952885.6,
+          "stdev": 2016720.0
+        },
+        "fair": true
+      },
+      "recompute": [
+        "phase5-t1: ok (2951 vs 2951)",
+        "phase5-t2: ok (2974 vs 2974)",
+        "phase5-t3: ok (2985 vs 2985)",
+        "phase5-t4: ok (3004 vs 3004)",
+        "phase5-t5: ok (2947 vs 2947)"
+      ]
+    },
+    "master": {
+      "edges": {
+        "trials": 5,
+        "values": [
+          2959,
+          2956,
+          2888,
+          3089,
+          3018
+        ],
+        "min": 2888,
+        "max": 3089,
+        "median": 2959,
+        "mean": 2982.0,
+        "stdev": 75.5
+      },
+      "edge_count_features": {
+        "trials": 5,
+        "values": [
+          10967,
+          11550,
+          11288,
+          11915,
+          11949
+        ],
+        "min": 10967,
+        "max": 11949,
+        "median": 11550,
+        "mean": 11533.8,
+        "stdev": 418.2
+      },
+      "one_compiler": true,
+      "one_binary": true,
+      "compiler": [
+        "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      ],
+      "fairness": {
+        "runs_with_statistics": 5,
+        "budget_seconds": [
+          480
+        ],
+        "jobs": [
+          6
+        ],
+        "seed_corpus": [
+          {
+            "seed": 17
+          }
+        ],
+        "equal_budgets": true,
+        "same_seed_corpus": true,
+        "distinct_libfuzzer_seeds": true,
+        "no_early_stop": true,
+        "longest_heartbeat_gap_seconds": 61,
+        "no_pause": true,
+        "fuzzers": [
+          "fuzz_lwip"
+        ],
+        "same_fuzzer": true,
+        "total_executions": {
+          "trials": 5,
+          "values": [
+            22976631,
+            26612634,
+            26287575,
+            26116189,
+            26126370
+          ],
+          "min": 22976631,
+          "max": 26612634,
+          "median": 26126370,
+          "mean": 25623879.8,
+          "stdev": 1493395.2
+        },
+        "fair": true
+      },
+      "recompute": [
+        "phase5-t1: ok (2959 vs 2959)",
+        "phase5-t2: ok (2956 vs 2956)",
+        "phase5-t3: ok (2888 vs 2888)",
+        "phase5-t4: ok (3089 vs 3089)",
+        "phase5-t5: ok (3018 vs 3018)"
+      ]
+    },
+    "nxp": {
+      "edges": {
+        "trials": 5,
+        "values": [
+          3084,
+          3003,
+          3098,
+          3078,
+          3133
+        ],
+        "min": 3003,
+        "max": 3133,
+        "median": 3084,
+        "mean": 3079.2,
+        "stdev": 47.6
+      },
+      "edge_count_features": {
+        "trials": 5,
+        "values": [
+          10810,
+          10300,
+          11034,
+          10893,
+          11064
+        ],
+        "min": 10300,
+        "max": 11064,
+        "median": 10893,
+        "mean": 10820.2,
+        "stdev": 308.7
+      },
+      "one_compiler": true,
+      "one_binary": true,
+      "compiler": [
+        "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      ],
+      "fairness": {
+        "runs_with_statistics": 5,
+        "budget_seconds": [
+          480
+        ],
+        "jobs": [
+          6
+        ],
+        "seed_corpus": [
+          {
+            "seed": 17
+          }
+        ],
+        "equal_budgets": true,
+        "same_seed_corpus": true,
+        "distinct_libfuzzer_seeds": true,
+        "no_early_stop": true,
+        "longest_heartbeat_gap_seconds": 61,
+        "no_pause": true,
+        "fuzzers": [
+          "fuzz_lwip"
+        ],
+        "same_fuzzer": true,
+        "total_executions": {
+          "trials": 5,
+          "values": [
+            19159568,
+            20386847,
+            23767713,
+            20170474,
+            22826359
+          ],
+          "min": 19159568,
+          "max": 23767713,
+          "median": 20386847,
+          "mean": 21262192.2,
+          "stdev": 1943152.0
+        },
+        "fair": true
+      },
+      "recompute": [
+        "phase5-t1: ok (3084 vs 3084)",
+        "phase5-t2: ok (3003 vs 3003)",
+        "phase5-t3: ok (3098 vs 3098)",
+        "phase5-t4: ok (3078 vs 3078)",
+        "phase5-t5: ok (3133 vs 3133)"
+      ]
+    }
+  },
+  "fair": true
+}
