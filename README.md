@@ -415,6 +415,18 @@ broader in this copy for the same reason, as the file explains.
 - The trials follow the method of Klees et al.,
   [Evaluating Fuzz Testing](https://arxiv.org/abs/1808.09700) (CCS 2018).
 
+## AI use
+
+This project received help from Claude (Anthropic), used as a coding and
+research assistant. I set the goals, scope and rules, made the key decisions,
+including the disclosure and publication choices, reviewed the results and
+sent the disclosure reports myself. I also ran the fuzzing campaigns and
+statistics, finalized the documentation and reports. Claude wrote most of the
+harness under my supervision, guidance and checks, helped building and
+analysis code, and drafted the vulnerability reports for my review. All
+findings were reproduced on fresh builds and checked before disclosure. I
+take responsibility for the content.
+
 ## Licence
 
 The project's own code, scripts, documentation and corpora are under the
