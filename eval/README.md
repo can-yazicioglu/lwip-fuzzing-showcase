@@ -21,6 +21,7 @@ The files:
 | `stats.py` | per-arm summaries and the planned tests, `--check` recomputes a record |
 | `verify_stats.py` | checks `stats.py` against SciPy and statsmodels |
 | `check_replay_clock.py` | checks the replay clock of lwIP's coverage build against real pauses |
+| `scan_replay_clock.py` | prints where the lines of lwIP's seeds change as the replay clock's jump grows |
 | `uh/` | the compiler wrapper, two stubs and the replay clock for building lwIP's own harness |
 
 ## Questions
@@ -264,10 +265,19 @@ path when it fires), and nothing depends on the machine's speed.
 three programs. The replay clock gives exactly the lines of a real 125 s
 pause, with its jump set to 1.5 s exactly those of a real 1.5 s pause, and
 set to 0 exactly those of a direct replay, and a real pause no longer
-changes anything. `lwip_fuzz` never runs its timers and `lwip_fuzz3` takes
-its time from its input, so for their seeds the replay clock changes
-nothing. Our harness keeps a virtual clock in its snapshot, so its replay
-was already exact.
+changes anything. A real pause in the check starts once the harness has
+opened its input, after its setup, because the input's writer is a process
+of its own that opens the FIFO first. Neither pause lies near a point where
+the lines change. The check shows that every jump from 1.1 s to 1.9 s
+gives the lines of the 1.5 s jump and every jump from 121 s to 129 s those
+of the one hour jump, and `scan_replay_clock.py`, in steps of 1 ms, found
+the lines of `lwip_fuzz2` and `lwip_fuzz3` the same for every jump from
+1,000 to 2,000 ms. The nearest changes are at 1 s for `lwip_fuzz2`, where
+lwIP's 1 s timers first fire, at 2 s, after which they fire more than one
+interval late, and at 120 s, after which DHCP's coarse timer does.
+`lwip_fuzz` never runs its timers and `lwip_fuzz3` takes its time from its
+input, so for their seeds the replay clock changes nothing. Our harness
+keeps a virtual clock in its snapshot, so its replay was already exact.
 
 ### How the two engines keep time
 
@@ -419,6 +429,28 @@ on master:
 By the rule above, `lwip_fuzz3` stands for lwIP's harness in the main run
 (`UH_BINARY`). The pilot's other arms ran one trial each, so their numbers
 are not results.
+
+## Changes before the main run
+
+One change was made on 2026-11-28, after the pilot was measured and before
+the main run started, to `check_replay_clock.py` only. In the image of
+d2e5b9b on the laptop, its real 1.5 s pause gave 3 lines fewer than the
+replay clock for `lwip_fuzz2` and `lwip_fuzz3`, in three runs out of three
+(in the image of e38eaf2 it had passed on the same laptop). The 3 lines are
+the branch of lwIP's cyclic timer that corrects a timer for a small delay
+(`src/core/timeouts.c`, lines 258 to 260), which runs only when a timer
+fires less than one interval late, so that pause had lasted more than 2 s.
+The writer of the input was a thread of the check. It needs Python's
+global lock to write, and while the pause ran another thread held that
+lock for over a second, in `json.loads` on llvm-cov's export of a whole
+build (93 MB, 1.2 s in the cloud). Held up that way in the cloud, a writer
+thread gave exactly the laptop's numbers (2,490 and 2,079 lines), and a
+writer process that opens the FIFO first did not. With the lock held that
+way during a whole check, the old check failed and the new one passed. The
+writer is now such a process, the check gained the two windows described
+above, and `scan_replay_clock.py` was added. The measurement, the replay
+clock and the builds are unchanged, so the pilot's numbers and its choice
+stand.
 
 ## What stays private
 
