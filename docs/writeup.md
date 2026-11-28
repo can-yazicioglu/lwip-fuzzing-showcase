@@ -15,9 +15,9 @@ and in NXP's fork, and how much of NXP's own code a fuzzer actually reaches.
 OSS-Fuzz has no lwIP project. lwIP's own harness in `test/fuzz/` is built
 for AFL, and in the 2.2.1 release it has no sanitizer build, coverage report
 or continuous run. Just before this project pinned the development head,
-upstream added a CI job that fuzzes that head with AFL++ for a few minutes
-on every push, without sanitizers. None of this fuzzing runs the code NXP
-added ([scope](scope.md)).
+upstream added a CI job that fuzzes that head with AFL++, AddressSanitizer
+and UndefinedBehaviorSanitizer for a few minutes on every push. None of this
+fuzzing runs the code NXP added ([scope](scope.md)).
 
 ## The approach
 

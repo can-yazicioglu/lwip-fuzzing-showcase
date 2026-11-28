@@ -14,9 +14,9 @@ motivating firmware targets ([background.md](background.md)). Its core is
 portable C with no operating system dependency, so it compiles for a Linux
 host and can be fuzzed with LLVM's sanitizers. And as of 2026-11-26 it is not
 on OSS-Fuzz. Upstream's own CI started fuzzing the development head two days
-earlier, for three minutes per push with AFL++ and without sanitizers, so a
-libFuzzer harness with sanitizers and measured coverage is still useful on
-its own ([scope.md](scope.md), section 1).
+earlier, for three minutes per push with AFL++ on upstream's code only, so a
+libFuzzer harness with measured coverage that also runs the 2.2.1 release and
+NXP's fork is still useful on its own ([scope.md](scope.md), section 1).
 
 ## Why three trees?
 

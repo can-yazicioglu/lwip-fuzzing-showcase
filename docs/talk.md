@@ -42,7 +42,7 @@ and the fork of it that NXP ships with its SDK.
 - An inline firewall on an NXP i.MX RT1170 parses every frame it receives in lwIP
 - Its secret keys sit in the same memory, often with no memory protection
 - So a memory-safety bug in lwIP is a security bug in the device
-- OSS-Fuzz has no lwIP project, and upstream's own CI fuzzing, added just before I started, runs a few minutes per push without sanitizers, on upstream's code only
+- OSS-Fuzz has no lwIP project, and upstream's own CI fuzzing, added just before I started, runs a few minutes per push, on upstream's code only
 
 <!--
 The motivating device is an inline hardware firewall. Every frame that
@@ -50,7 +50,7 @@ reaches it goes through lwIP, and its keys live in the same memory. An
 out-of-bounds read can leak key bytes, a write can take over the firmware,
 and a crash takes the firewall down. OSS-Fuzz does not cover lwIP. Upstream
 started fuzzing its own code in CI just before I began, for a few minutes
-per push and without sanitizers, and none of that runs the code NXP added.
+per push, and none of that runs the code NXP added.
 -->
 
 ---
