@@ -385,6 +385,22 @@ The main run's container gets 12 GB of memory and no swap, so no trial is
 ever swapped out and the run cannot take memory the rest of the machine
 needs. The 16 trials of the pilot used 5.7 GB together.
 
+Deviation found on 2026-12-05, during the main run: the swap limit did not
+hold on the laptop. Docker recorded `MemorySwap` equal to `Memory`, but with
+Docker's systemd cgroup driver (Docker 29.1.3, runc 1.4.0, cgroup v2) the
+container's systemd scope unit had `MemorySwapMax=infinity`, and its
+cgroup's `memory.swap.max` read `max`, so the container could use the host's
+swap. It could do so by 2026-12-02 at the latest. Most likely one of
+systemd's configuration reloads (27 during the run, by apt and snapd, the
+first on 2026-11-30) wrote the unit's own value back into the cgroup. The
+memory limit held. The container used at most 1.58 GiB of swap, and its
+pressure stall totals put its waits on memory and IO, swap-ins included, at
+about 17 s per 24-hour trial on average, so the effect on the trials is
+negligible. To keep the limit through such reloads, read `memory.swap.max`
+while the run goes, or also set the limit on the scope unit, for example
+with `sudo systemctl set-property --runtime docker-<full container id>.scope
+MemorySwapMax=0` (not tested here).
+
 Follow a run with `eval/run.py status --name NAME`. Creating
 `out/eval/NAME.STOP` stops new trials from starting. When a run is over,
 measure it and compute the statistics. The measurement runs after the
