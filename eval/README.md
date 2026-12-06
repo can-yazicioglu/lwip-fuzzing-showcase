@@ -19,6 +19,7 @@ The files:
 | `run.py` | the trial scheduler: one CPU per trial, randomised order, validity rules |
 | `measure.py` | replays each trial's inputs through a coverage build, at fixed time points |
 | `stats.py` | per-arm summaries and the planned tests, `--check` recomputes a record |
+| `export.py` | a measured campaign's numbers as small files with checksums, for the write-up, no crash counts |
 | `verify_stats.py` | checks `stats.py` against SciPy and statsmodels |
 | `check_replay_clock.py` | checks the replay clock of lwIP's coverage build against real pauses |
 | `scan_replay_clock.py` | prints where the lines of lwIP's seeds change as the replay clock's jump grows |
