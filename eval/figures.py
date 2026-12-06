@@ -18,8 +18,9 @@ print, fonts embedded) and PNG (for screens):
 It also writes figure-data.csv with every number the two figures draw.
 Each configuration keeps one colour in every figure (blue, orange and aqua,
 a palette checked for colour-vision deficiency) and one marker, so the
-figures also read in grey print. The output is the same on every run.
-Needs matplotlib (tools/requirements.txt).
+figures also read in grey print. The output holds no time stamps and
+nothing random, so the same library versions write the same bytes on every
+run. Needs matplotlib (tools/requirements.txt).
 """
 
 from __future__ import annotations

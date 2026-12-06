@@ -33,8 +33,9 @@ run of the paper, docs/fuzz-stats/eval-main). The report gives:
   median at the end.
 
 The engine cost, the difference bounds and the job numbers below were added
-to the plan on 2026-12-06, after the trials ran and before any main-run
-measurement. The robustness checks and the time to reach came after.
+to the plan on 2026-12-06 at 00:40 UTC, when 96 of the 100 trials had ended
+and the last four were running, and before any main-run measurement. The
+robustness checks and the time to reach came after the measurement.
 
 --jobs FILE prints only a summary of the fork job numbers of the libFuzzer
 trials (the libfuzzer.csv of export.py). A job ends early when an input

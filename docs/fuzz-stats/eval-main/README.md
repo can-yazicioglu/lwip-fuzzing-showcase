@@ -6,8 +6,11 @@ of 24 hours each on one machine, from 28 November to 6 December 2026, and
 the trials were measured on 6 December. Sixteen trials that a shutdown of
 the machine interrupted on 29 November were started again from the
 beginning by the rule fixed in advance, so trials.csv lists them as
-attempt 2. The method, the planned tests and the rules for reading them
-were published before the run started.
+attempt 2. The method, the planned tests and their verdict rules were
+published before the run started. The difference bounds and the engine cost
+in report.md were added before any measurement, while the last four trials
+still ran. The two robustness checks and the times at which one arm reached
+the other's final median were added after the results were seen.
 
 | File | What it holds |
 |---|---|
@@ -47,4 +50,8 @@ python3 eval/figures.py docs/fuzz-stats/eval-main docs/fuzz-stats/eval-main/figu
 ```
 
 The first command recomputes every number of stats.json from the per-trial
-values. The other two write the same bytes as the committed files.
+values. The second writes the same bytes as the committed report.md, and
+the third the same figure-data.csv. The PDF and PNG files also come out byte
+for byte the same with the library versions used here, matplotlib 3.11.2,
+Pillow 13.0.0, fontTools 4.69.1 and NumPy 2.5.5 on Python 3.13 with
+zlib 1.3. Other versions can write other bytes for the same figures.
