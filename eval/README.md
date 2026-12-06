@@ -20,6 +20,8 @@ The files:
 | `measure.py` | replays each trial's inputs through a coverage build, at fixed time points |
 | `stats.py` | per-arm summaries and the planned tests, `--check` recomputes a record |
 | `export.py` | a measured campaign's numbers as small files with checksums, for the write-up, no crash counts |
+| `report.py` | execution rates, difference bounds, robustness checks and the seeds' coverage, from an export |
+| `replay_check.py` | how the inputs of one trial of lwIP's harness ended in the coverage replay, counts only |
 | `verify_stats.py` | checks `stats.py` against SciPy and statsmodels |
 | `check_replay_clock.py` | checks the replay clock of lwIP's coverage build against real pauses |
 | `scan_replay_clock.py` | prints where the lines of lwIP's seeds change as the replay clock's jump grows |

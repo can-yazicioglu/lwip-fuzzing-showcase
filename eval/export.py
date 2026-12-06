@@ -14,7 +14,9 @@ or hang files and writes no crash counts.
 
 It writes one file per section to OUTDIR (default /tmp/NAME-export) and
 prints each file's size and the sha256 of its text without the final
-newline, so that a copy made by hand can be checked against it.
+newline, so that a copy made by hand can be checked against it. The last
+line of comparisons.jsonl holds the other top-level fields of stats.json
+(the campaign's name, the number of common files and the main arms).
 """
 
 import hashlib
@@ -47,6 +49,8 @@ def flush():
         (outdir / _section["name"]).write_text(text)
         _files.append((_section["name"], text))
         _section["name"] = None
+
+
 STATUS = re.compile(rb"^#(\d+): cov: .*? time: (\d+)s job: (\d+)\b")
 AFL_KEYS = ("execs_done", "run_time", "execs_per_sec")
 SERIES = ("m2_lines_common", "m2_lines_joint", "m3_lines_common")
@@ -130,7 +134,7 @@ def main():
         if c.get("engine") != "libfuzzer":
             continue
         last, lines = libfuzzer_status(d)
-        runs, secs, job = last if last else ("", "", "")
+        runs, secs, job = last or ("", "", "")
         emit(f"{arm},{t},{runs},{secs},{job},{lines}")
 
     section("aflpp.csv")
