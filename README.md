@@ -52,8 +52,10 @@ bug in the device.
   [verification log](docs/VERIFICATION.md).
 - **An evaluation fixed before it ran.** [eval/](eval/README.md) compares
   libFuzzer and AFL++ on this harness, and AFL++ on lwIP's own fuzz harness,
-  in repeated day-long trials. Its method and its planned tests are published
-  before the main run, and the results will follow.
+  in repeated day-long trials. Its method and its planned tests were
+  published before the main run, and the
+  [main run's results](docs/fuzz-stats/eval-main/README.md) are published
+  with every trial's numbers and the scripts that recompute them.
 - **Responsible disclosure.** Findings go privately to the affected
   maintainers first, and they are under coordinated disclosure now.
 
@@ -389,6 +391,7 @@ what it means for a real device.
 - [docs/DEVLOG.md](docs/DEVLOG.md): what was done, step by step, and what went wrong
 - [docs/VERIFICATION.md](docs/VERIFICATION.md): the log of every gate run
 - [eval/README.md](eval/README.md): the controlled comparison of engines and harnesses, its method fixed before the runs
+- [docs/fuzz-stats/eval-main/](docs/fuzz-stats/eval-main/README.md): the data, statistics and figures of the comparison's main run
 
 ## Responsible disclosure
 

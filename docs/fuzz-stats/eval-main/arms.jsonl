@@ -1,0 +1,10 @@
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"afl-master","budget":86400,"code_lines_common":[16349],"joint_lines":[15850],"one_build":true,"startup_lines_common":[4164],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"afl-nxp","budget":86400,"code_lines_common":[16681],"joint_lines":[16115],"one_build":true,"startup_lines_common":[4272],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"afl-upstream","budget":86400,"code_lines_common":[16234],"joint_lines":[15735],"one_build":true,"startup_lines_common":[4149],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"igmp-master","budget":86400,"code_lines_common":[16349],"joint_lines":[15850],"one_build":true,"startup_lines_common":[4164],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"lf-master","budget":86400,"code_lines_common":[16349],"joint_lines":[15850],"one_build":true,"startup_lines_common":[4164],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"lf-nxp","budget":86400,"code_lines_common":[16681],"joint_lines":[16115],"one_build":true,"startup_lines_common":[4272],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"lf-upstream","budget":86400,"code_lines_common":[16234],"joint_lines":[15735],"one_build":true,"startup_lines_common":[4149],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"uh-master","budget":86400,"code_lines_common":[15936],"joint_lines":[15850],"one_build":true,"startup_lines_common":[1705],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":false,"all_two_way_agree":true,"arm":"uh-nxp","budget":86400,"code_lines_common":[16203],"joint_lines":[16115],"one_build":true,"startup_lines_common":[1712],"trials":[1,2,3,4,5,6,7,8,9,10]}
+{"all_inputs_replayed":true,"all_two_way_agree":true,"arm":"uh-upstream","budget":86400,"code_lines_common":[15821],"joint_lines":[15735],"one_build":true,"startup_lines_common":[1701],"trials":[1,2,3,4,5,6,7,8,9,10]}
