@@ -144,6 +144,16 @@ own: `corpus/seed` for ours and lwIP's `test/fuzz/inputs` for lwIP's, since
 the two harnesses read different input formats. `AFL_NO_AFFINITY` stops
 AFL++ from choosing a core itself, because the scheduler pins every trial.
 
+Correction of 7 December 2026 to the reason given for the seeds, which was
+written before the pilot chose `lwip_fuzz3`. Of lwIP's three programs,
+`lwip_fuzz` and `lwip_fuzz2` read other formats than our harness, but
+`lwip_fuzz3` reads the record layout that our harness reads and ignores the
+five bits that ours uses for the chunk layout and the interface (see
+`docs/harness.md`). So our seeds could have been given to lwIP's harness as
+well. No arm swaps the seeds, so the comparison concerns each harness
+together with its own seeds and dictionary, and it cannot say how much of a
+difference is due to the harness code alone.
+
 ## Trials
 
 The main run is 10 trials of 24 hours for each of the 10 arms, 100 trials
